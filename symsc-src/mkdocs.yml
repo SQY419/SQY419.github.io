@@ -108,6 +108,7 @@ nav:
           - help: reference/functions/help.md
           - purge: reference/functions/purge.md
           - hold: reference/functions/hold.md
+          - unlimit: reference/functions/unlimit.md
   - 实现:
       - 总览: implementation/index.md
       - 代数与化简: implementation/algebra.md
