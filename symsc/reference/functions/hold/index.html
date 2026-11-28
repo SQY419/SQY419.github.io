@@ -3070,7 +3070,7 @@
 <h1 id="hold">hold<a class="headerlink" href="#hold" title="Permanent link">&para;</a></h1>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hold(expr)
 </code></pre></div>
-<p>原样返回括号里的文本，不解析、不化简。<strong>文本级</strong>抑制，不是可嵌套的 AST 节点。</p>
+<p>原样返回括号里的文本，不解析、不化简。</p>
 <h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>hold(1+1)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; 1+1
@@ -3080,12 +3080,11 @@
 </code></pre></div>
 <h2 id="_2">行为细节<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>run_command</code> 在进入解析前截获完整的 <code>hold(...)</code>，所以内部任何写法都不会被求值。</li>
-<li>用来对照「输入」与「输出」，或保留一个还没实现的表达式。</li>
-<li>不能嵌套在其它命令里使用。</li>
+<li>内部任何写法都不会被求值。</li>
+<li>可嵌套在<code>eval</code>里使用。</li>
 </ul>
 <h2 id="_3">相关<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="../eval/"><code>eval</code></a> · <a href="../approx/"><code>approx</code></a></p>
+<p><a href="../eval/"><code>eval</code></a></p>
 
 
 
