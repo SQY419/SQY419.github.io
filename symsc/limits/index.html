@@ -2837,39 +2837,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        规模
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        环境
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        设计上的取舍
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3007,39 +2974,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        规模
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        环境
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        设计上的取舍
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3062,52 +2996,7 @@
 <ul>
 <li><code>det</code> 目前只支持 1×1 / 2×2 / 3×3。</li>
 <li>完整 Gruntz mrv（<code>exp</code> / <code>log</code> 混合的极限）尚未实现。</li>
-<li><code>sum</code> / <code>prod</code> 的区间上下界必须是整数，<strong>不支持符号求和</strong>。</li>
-<li>容器暂不支持所有多元函数；当前重点是映射、线性代数基础与嵌套列表。</li>
-</ul>
-<h2 id="_3">规模<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>项</th>
-<th>上限</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>节点数</td>
-<td><code>MAX_NODES</code>，超出报错</td>
-</tr>
-<tr>
-<td>指数绝对值</td>
-<td><code>MAX_EXP</code></td>
-</tr>
-<tr>
-<td>输出长度</td>
-<td><code>MAX_OUTPUT</code>，超出截断</td>
-</tr>
-<tr>
-<td>数字根式化简</td>
-<td>超过 <code>MAX_SQRT = 1,000,000</code> 跳过</td>
-</tr>
-<tr>
-<td>多元 GCD 网格</td>
-<td>256 个采样点</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_4">环境<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<ul>
-<li>原生 Scratch 每次 warp 线程最多 500ms；大计算建议用 TurboWarp。</li>
-<li>终端最多保留 5000 行历史。</li>
-<li>只有线性文本输出，没有数学排版。</li>
-</ul>
-<h2 id="_5">设计上的取舍<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>这些不是 bug，是取舍：</p>
-<ul>
-<li>不自动做分配律，展开要显式 <code>expand</code>。</li>
-<li>数值溢出时报错，不静默降级成 float。</li>
-<li>极限在有限点用洛必达/级数，无穷远用 leading-term 比较，不追求全覆盖。</li>
+<li>还有大量积分、符号求和、函数不支持。特殊函数一个都没有。</li>
 </ul>
 
 
