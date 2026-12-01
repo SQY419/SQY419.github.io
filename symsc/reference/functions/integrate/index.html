@@ -3123,51 +3123,55 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>integrate(expr[, var])
 </code></pre></div>
 <p>不定积分，省略变量时对 <code>x</code> 积分。</p>
-<h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>integrate(x^2, x)
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; 1/3*x^3
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>integrate(1/x, x)
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>&gt; ln(abs(x))
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>integrate(x^(1/3), x)
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>&gt; 3/4*x^(4/3)
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>integrate(sqrt(1/x), x)
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>&gt; 2*sqrt(x)
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>integrate(x^a, x)
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>&gt; (x^(a + 1))/(a + 1)
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>integrate(2^x, x)
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>&gt; 2^x/ln(2)
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>integrate(2^(2*x), x)
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>&gt; 2^(2*x)/(2*ln(2))
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>integrate(e^x, x)
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>&gt; e^x
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>integrate(expr, var, min, max)
 </code></pre></div>
+<p>定积分。必须指明变量。</p>
+<h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>integrate(x^2, x)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>&gt; 1/3*x^3
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>integrate(1/x, x)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>&gt; ln(abs(x))
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>integrate(x^(1/3), x)
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>&gt; 3/4*x^(4/3)
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>integrate(sqrt(1/x), x)
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>&gt; 2*sqrt(x)
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>integrate(x^a, x)
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>&gt; (x^(a + 1))/(a + 1)
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>integrate(2^x, x)
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>&gt; 2^x/ln(2)
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>integrate(2^(2*x), x)
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>&gt; 2^(2*x)/(2*ln(2))
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>integrate(e^x, x)
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>&gt; e^x
+</code></pre></div>
+<p>定积分也可用<code>approx</code>获取近似值。
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>integrate(x,x,0,1)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>&gt; 1/2
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>integrate(1/(1+x^2), x, 0, 1)
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&gt; 1/4*pi
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>approx(integrate(1/(1+x^2), x, 0, 1))
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>&gt; 0.78539816...
+</code></pre></div></p>
 <h2 id="_2">覆盖范围<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>线性性</strong>：<span class="arithmatex">\(\int(f+g) = \int f + \int g\)</span>，常数倍提出。</li>
-<li><strong>幂函数</strong>：<span class="arithmatex">\(x^n → \frac{x^{n+1}}{n+1}\)</span>，<span class="arithmatex">\(n = -1\)</span> 时为 <span class="arithmatex">\(\ln(\left| x \right|)\)</span>；
-  分数指数与 <code>x*sqrt(x)</code>、<code>sqrt(x)/x</code> 这类单项式会先统一成 <span class="arithmatex">\(x^{\frac{pn}{pd}}\)</span>。</li>
-<li><strong>指数函数</strong>：<code>integrate(x^a,x)</code>等。</li>
-<li><strong>线性换元</strong>，<strong>基本积分表</strong></li>
-<li><strong>对数换元</strong>：<span class="arithmatex">\(\int g'(x)\cdot \ln(g(x)) dx = g\cdot \ln g - g\)</span>。</li>
-<li><strong>有理函数部分分式</strong>：假分式先做长除法，分母用 <code>factor</code> 分解，系数用高斯-约当消元求，逐项积分。</li>
-</ul>
+<p>见实现文档。</p>
 <h2 id="_3">暂不支持<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
-<li>定积分</li>
 <li>广义分部积分</li>
 <li>无初等原函数的表达式</li>
 <li>更一般的三角恒等变形与根式换元</li>
 </ul>
-<p>积不出来时不会报错，而是返回被积函数。</p>
+<p>积不出来时返回被积函数。</p>
 <h2 id="_4">相关<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p><a href="../diff/"><code>diff</code></a> · <a href="../factor/"><code>factor</code></a> · <a href="../expand/"><code>expand</code></a></p>
+<p><a href="../diff/"><code>diff</code></a></p>
 
 
 
