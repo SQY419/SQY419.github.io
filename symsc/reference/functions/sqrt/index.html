@@ -3134,7 +3134,7 @@
 </code></pre></div>
 <p>平方根。</p>
 <p>能开出有理数就开出，否则提取平方因子写成 <span class="arithmatex">\(A \sqrt{B}\)</span>。
-遇到 <span class="arithmatex">\(\sqrt{A + B \sqrt{D}\)</span> 会尝试去嵌套。</p>
+遇到 <span class="arithmatex">\(\sqrt{A + B \sqrt{D}}\)</span> 会尝试去嵌套。</p>
 <h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sqrt(8)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; 2*sqrt(2)
@@ -3172,12 +3172,9 @@
 <li>数字超过 <code>MAX_SQRT = 1000000</code> 时不化简。</li>
 <li>当遇到嵌套，要求 <span class="arithmatex">\(A^2 - B^2 D\)</span> 是非负完全平方，再构造 <span class="arithmatex">\(\sqrt{u} \pm \sqrt{v}\)</span>；<span class="arithmatex">\(B&lt;0\)</span> 时交换两项保证取正根。目前只支持拆这一种嵌套。</li>
 <li>对容器会逐元素映射。例如：
-```
-sqrt([1,4,9]) <blockquote>
-<p>[1, 2, 3]
-````</p>
-</blockquote>
-</li>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sqrt([1,4,9]) 
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>&gt; [1, 2, 3]
+</code></pre></div></li>
 </ul>
 <h2 id="_3">相关<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../abs/"><code>abs</code></a> · <a href="../approx/"><code>approx</code></a></p>
