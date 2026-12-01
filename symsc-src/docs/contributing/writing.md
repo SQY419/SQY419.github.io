@@ -77,11 +77,11 @@ $$
 $$
 
 !!! warning "不要用 `\( \)` 和 `\[ \]`"
-    正文里直接写 `$...$` / `$$...$$` 就行。`arithmatex` 会负责把它们包成 MathJax 认识的格式；
+    正文里直接写 `$...$` / `$$...$$` 就行。`arithmatex` 会先把它们转成 `\(...\)` / `\[...\]`，再由 KaTeX 渲染；
     如果在 Markdown 里手写 `\(`，反斜杠会被当成转义。
 
 !!! note "公式不显示？"
-    MathJax 已随站点本地打包（`javascripts/mathjax/tex-svg.js`），不依赖 CDN。
+    KaTeX 已随站点本地打包（`assets/katex/`，含 woff2 字体），不依赖 CDN。
     如果公式显示成原始文本，检查：① `$$` 前后是否有空行；② `mkdocs.yml` 里 `pymdownx.arithmatex` 是否还是 `generic: true`。
 
 ## 代码块

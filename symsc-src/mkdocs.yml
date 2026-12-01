@@ -47,6 +47,7 @@ hooks:
 
 extra_css:
   - stylesheets/extra.css
+  - assets/katex/katex.min.css
 
 nav:
   - 首页: index.md
@@ -149,8 +150,9 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
-  - javascripts/mathjax.js
-  - javascripts/mathjax/tex-svg.js
+  - assets/katex/katex.min.js
+  - assets/katex/auto-render.min.js
+  - javascripts/katex.js
   - javascripts/nav-links.js
 
 extra:
