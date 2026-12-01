@@ -6,6 +6,12 @@ integrate(expr[, var])
 
 不定积分，省略变量时对 `x` 积分。
 
+```
+integrate(expr, var, min, max)
+```
+
+定积分。必须指明变量。
+
 ## 示例
 
 ```text
@@ -34,25 +40,30 @@ integrate(e^x, x)
 > e^x
 ```
 
+定积分也可用`approx`获取近似值。
+```
+integrate(x,x,0,1)
+> 1/2
+
+integrate(1/(1+x^2), x, 0, 1)
+> 1/4*pi
+
+approx(integrate(1/(1+x^2), x, 0, 1))
+> 0.78539816...
+```
+
 ## 覆盖范围
 
-- **线性性**：$\int(f+g) = \int f + \int g$，常数倍提出。
-- **幂函数**：$x^n → \frac{x^{n+1}}{n+1}$，$n = -1$ 时为 $\ln(\left| x \right|)$；
-  分数指数与 `x*sqrt(x)`、`sqrt(x)/x` 这类单项式会先统一成 $x^{\frac{pn}{pd}}$。
-- **指数函数**：`integrate(x^a,x)`等。
-- **线性换元**，**基本积分表**
-- **对数换元**：$\int g'(x)\cdot \ln(g(x)) dx = g\cdot \ln g - g$。
-- **有理函数部分分式**：假分式先做长除法，分母用 `factor` 分解，系数用高斯-约当消元求，逐项积分。
+见实现文档。
 
 ## 暂不支持
 
-- 定积分
 - 广义分部积分
 - 无初等原函数的表达式
 - 更一般的三角恒等变形与根式换元
 
-积不出来时不会报错，而是返回被积函数。
+积不出来时返回被积函数。
 
 ## 相关
 
-[`diff`](diff.md) · [`factor`](factor.md) · [`expand`](expand.md)
+[`diff`](diff.md)
