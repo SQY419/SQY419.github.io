@@ -1,5 +1,5 @@
 site_name: symSC 文档
-site_description: symSC —— 用 GoboScript 编写、可编译到原版 Scratch 3.0 的符号计算引擎。
+site_description: symSC 是用 GoboScript 编写、可编译到原版 Scratch 3.0 的符号计算引擎。
 site_author: SQY
 site_url: https://sqy.axolotlpower.com/symsc/
 repo_url: https://github.com/SQY419/symSC
@@ -68,7 +68,7 @@ nav:
           - subst: reference/functions/subst.md
           - eval: reference/functions/eval.md
           - approx: reference/functions/approx.md
-      - 方程与方程组:
+      - 求解:
           - solve: reference/functions/solve.md
           - lsolve: reference/functions/lsolve.md
       - 微积分:
@@ -96,6 +96,7 @@ nav:
           - unitV: reference/functions/unitv.md
           - abs: reference/functions/abs.md
       - 基础数学:
+          - abs: reference/functions/abs.md
           - sqrt: reference/functions/sqrt.md
           - sgn: reference/functions/sgn.md
           - sin / cos / tan: reference/functions/trig.md
