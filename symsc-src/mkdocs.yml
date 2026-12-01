@@ -96,6 +96,7 @@ nav:
           - abs: reference/functions/abs.md
       - 基础数学:
           - sqrt: reference/functions/sqrt.md
+          - sgn: reference/functions/sgn.md
           - sin / cos / tan: reference/functions/trig.md
           - exp / ln / log: reference/functions/exp-log.md
           - mod / %: reference/functions/mod.md
@@ -108,7 +109,6 @@ nav:
           - help: reference/functions/help.md
           - purge: reference/functions/purge.md
           - hold: reference/functions/hold.md
-          - unlimit: reference/functions/unlimit.md
   - 实现:
       - 总览: implementation/index.md
       - 代数与化简: implementation/algebra.md
