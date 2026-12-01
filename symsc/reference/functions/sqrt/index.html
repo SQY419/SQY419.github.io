@@ -3133,7 +3133,8 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sqrt(x)
 </code></pre></div>
 <p>平方根。</p>
-<p>能开出有理数就开出，否则提取平方因子写成 <code>系数 * sqrt(剩余)</code>；遇到 <code>sqrt(A + B*sqrt(D))</code> 会尝试去嵌套。</p>
+<p>能开出有理数就开出，否则提取平方因子写成 <span class="arithmatex">\(A \sqrt{B}\)</span>。
+遇到 <span class="arithmatex">\(\sqrt{A + B \sqrt{D}\)</span> 会尝试去嵌套。</p>
 <h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sqrt(8)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; 2*sqrt(2)
@@ -3154,21 +3155,32 @@
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>&gt; x^2
 </code></pre></div>
 <p>去嵌套：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sqrt(4-2*sqrt(3)) -&gt; sqrt(3) - 1
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sqrt(2-sqrt(3))   -&gt; -1/2*sqrt(2) + 1/2*sqrt(6)
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sqrt(7+4*sqrt(3)) -&gt; sqrt(3) + 2
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sqrt(3+2*sqrt(2)) -&gt; sqrt(2) + 1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sqrt(4-2*sqrt(3)) 
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>&gt; sqrt(3) - 1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sqrt(2-sqrt(3))
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>&gt; -1/2*sqrt(2) + 1/2*sqrt(6)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>sqrt(7+4*sqrt(3))
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>&gt; sqrt(3) + 2
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>sqrt(3+2*sqrt(2))
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>&gt; sqrt(2) + 1
 </code></pre></div>
 <h2 id="_2">行为细节<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>分子、分母分别提取最大平方因子：<code>sqrt(n/d) = (k/m) * sqrt((n/k²)/(d/m²))</code>。</li>
-<li>数字超过 <code>MAX_SQRT = 1,000,000</code> 时跳过化简，原样保留 <code>sqrt(...)</code>。</li>
-<li>去嵌套：拆出 <code>A</code> 与 <code>B*sqrt(D)</code>，要求 <code>A² - B²D</code> 是非负完全平方，
-  再构造 <code>sqrt(u) ± sqrt(v)</code>；<code>B&lt;0</code> 时交换两项保证取正根，只支持拆这一种嵌套。</li>
-<li>对容器逐元素映射：<code>sqrt([1,4,9]) -&gt; [1, 2, 3]</code>。</li>
+<li>数字超过 <code>MAX_SQRT = 1000000</code> 时不化简。</li>
+<li>当遇到嵌套，要求 <span class="arithmatex">\(A^2 - B^2 D\)</span> 是非负完全平方，再构造 <span class="arithmatex">\(\sqrt{u} \pm \sqrt{v}\)</span>；<span class="arithmatex">\(B&lt;0\)</span> 时交换两项保证取正根。目前只支持拆这一种嵌套。</li>
+<li>对容器会逐元素映射。例如：
+```
+sqrt([1,4,9]) <blockquote>
+<p>[1, 2, 3]
+````</p>
+</blockquote>
+</li>
 </ul>
 <h2 id="_3">相关<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="../expand/"><code>expand</code></a> · <a href="../abs/"><code>abs</code></a> · <a href="../approx/"><code>approx</code></a></p>
+<p><a href="../abs/"><code>abs</code></a> · <a href="../approx/"><code>approx</code></a></p>
 
 
 
