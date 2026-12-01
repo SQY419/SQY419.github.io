@@ -33,3 +33,22 @@ document$.subscribe(() => {
   MathJax.texReset();
   MathJax.typesetPromise();
 });
+
+/* 兜底：等 MathJax 完全启动后再排版一次。
+   首次加载时若 typeset 时机不巧（脚本顺序 / 缓存），公式会停在原始文本，
+   这里补一次，重复排版是幂等的。 */
+(function () {
+  function retypeset() {
+    if (!window.MathJax || !MathJax.startup || !MathJax.typesetPromise) return;
+    MathJax.startup.promise
+      .then(function () {
+        MathJax.startup.output.clearCache();
+        MathJax.typesetClear();
+        MathJax.texReset();
+        return MathJax.typesetPromise();
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === "complete") retypeset();
+  else window.addEventListener("load", retypeset);
+})();
