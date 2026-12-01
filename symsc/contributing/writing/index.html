@@ -49,6 +49,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -3235,12 +3237,12 @@
 \]</div>
 <div class="admonition warning">
 <p class="admonition-title">不要用 <code>\( \)</code> 和 <code>\[ \]</code></p>
-<p>正文里直接写 <code>$...$</code> / <code>$$...$$</code> 就行。<code>arithmatex</code> 会负责把它们包成 MathJax 认识的格式；
+<p>正文里直接写 <code>$...$</code> / <code>$$...$$</code> 就行。<code>arithmatex</code> 会先把它们转成 <code>\(...\)</code> / <code>\[...\]</code>，再由 KaTeX 渲染；
 如果在 Markdown 里手写 <code>\(</code>，反斜杠会被当成转义。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">公式不显示？</p>
-<p>MathJax 已随站点本地打包（<code>javascripts/mathjax/tex-svg.js</code>），不依赖 CDN。
+<p>KaTeX 已随站点本地打包（<code>assets/katex/</code>，含 woff2 字体），不依赖 CDN。
 如果公式显示成原始文本，检查：① <code>$$</code> 前后是否有空行；② <code>mkdocs.yml</code> 里 <code>pymdownx.arithmatex</code> 是否还是 <code>generic: true</code>。</p>
 </div>
 <h2 id="_3">代码块<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
@@ -3380,9 +3382,11 @@
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="../../javascripts/mathjax.js"></script>
+        <script src="../../assets/katex/katex.min.js"></script>
       
-        <script src="../../javascripts/mathjax/tex-svg.js"></script>
+        <script src="../../assets/katex/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
       
         <script src="../../javascripts/nav-links.js"></script>
       
