@@ -99,7 +99,7 @@ nav:
           - sgn: reference/functions/sgn.md
           - sin / cos / tan: reference/functions/trig.md
           - exp / ln / log: reference/functions/exp-log.md
-          - mod / %: reference/functions/mod.md
+          - mod: reference/functions/mod.md
       - 改写:
           - texpand: reference/functions/texpand.md
           - tcollect: reference/functions/tcollect.md
@@ -109,6 +109,7 @@ nav:
           - help: reference/functions/help.md
           - purge: reference/functions/purge.md
           - hold: reference/functions/hold.md
+          - unlimit: reference/functions/unlimit.md
   - 实现:
       - 总览: implementation/index.md
       - 代数与化简: implementation/algebra.md
