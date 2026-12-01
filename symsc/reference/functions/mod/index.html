@@ -3097,29 +3097,28 @@
 
 
 
-<h1 id="mod">mod / %<a class="headerlink" href="#mod" title="Permanent link">&para;</a></h1>
+<h1 id="mod">mod<a class="headerlink" href="#mod" title="Permanent link">&para;</a></h1>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mod(a, b)
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>a % b
 </code></pre></div>
-<p>取余。<code>%</code> 的优先级与 <code>*</code>、<code>/</code> 相同。</p>
+<p>取余，支持两种写法。<code>%</code> 的优先级与 <code>*</code>、<code>/</code> 相同。</p>
 <h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>10%3            -&gt; 1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>10 % 3            -&gt; 1
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mod(10,3)       -&gt; 1
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>10%3+1          -&gt; 2
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>10 % 3+1          -&gt; 2
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>mod(2^64+1,3)   -&gt; 2
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>mod(-10,3)      -&gt; 2
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>{4%3, 5%3}      -&gt; {1, 2}
 </code></pre></div>
 <h2 id="_2">行为细节<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>走 <code>nt_dec</code> / <code>nt_mod</code> / <code>nt_node</code>，任意精度整数都能直接取模。</li>
 <li>负数按<strong>非负余数</strong>处理：<code>mod(-10,3) = 2</code>。</li>
-<li>符号化简：<code>x%x</code>、<code>(x+1)%(x+1)</code> 直接为 <code>0</code>；被除数为 0 也返回 <code>0</code>。</li>
-<li><code>mod(0,0)</code>、<code>0%0</code> 报「模数为零」。</li>
-<li>非整数参数报 <code>mod 需要整数参数</code>。</li>
+<li>支持部分符号取模。</li>
+<li><code>mod(0,0)</code>、<code>0%0</code> 报模数为零。</li>
+<li>只支持整数取模。</li>
 </ul>
 <h2 id="_3">相关<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="../powmod/"><code>powmod</code></a> · <a href="../ifactor/"><code>ifactor</code></a></p>
+<p><a href="../powmod/"><code>powmod</code></a></p>
 
 
 
