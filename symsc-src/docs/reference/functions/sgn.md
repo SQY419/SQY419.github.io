@@ -3,6 +3,7 @@
 sgn(expr)
 ```
 返回`expr`的符号。
+
 $$
 \operatorname{sgn}(x)=\begin{cases}
 1, & x>0,\\
