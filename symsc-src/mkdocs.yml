@@ -107,6 +107,8 @@ nav:
           - tcollect: reference/functions/tcollect.md
           - tlinear: reference/functions/tlinear.md
           - halftan: reference/functions/halftan.md
+          - trigsin / trigcos: reference/functions/trigtrans.md
+          - pow2exp: reference/functions/pow2exp.md
       - 系统:
           - help: reference/functions/help.md
           - purge: reference/functions/purge.md
