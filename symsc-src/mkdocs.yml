@@ -95,6 +95,7 @@ nav:
           - det: reference/functions/det.md
           - unitV: reference/functions/unitv.md
           - abs: reference/functions/abs.md
+          - cat: reference/functions/cat.md
       - 基础数学:
           - abs: reference/functions/abs.md
           - sqrt: reference/functions/sqrt.md
