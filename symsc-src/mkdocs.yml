@@ -68,9 +68,11 @@ nav:
           - subst: reference/functions/subst.md
           - eval: reference/functions/eval.md
           - approx: reference/functions/approx.md
+          - apart: reference/functions/apart.md
       - 求解:
           - solve: reference/functions/solve.md
           - lsolve: reference/functions/lsolve.md
+          - csolve: reference/functions/csolve.md
       - 微积分:
           - diff: reference/functions/diff.md
           - integrate: reference/functions/integrate.md
