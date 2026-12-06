@@ -3245,8 +3245,8 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>solve(equation, var)
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>solve({eq1, eq2, ...}, {x, y, ...})
 </code></pre></div>
-<p>解方程（组）。方程写成 <code>lhs=rhs</code>（会在最外层找第一个 <code>=</code>，跳过 <code>==</code>、<code>&lt;=</code>、<code>&gt;=</code>、<code>!=</code>），
-内部转成 <code>lhs - rhs == 0</code> 再解。还不支持解不等式。</p>
+<p>解方程（组）。</p>
+<p>还不支持解不等式。</p>
 <h2 id="_1">示例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>solve(x^2 - 5*x + 6 = 0, x)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>solve({x+y=1, x-y=2}, {x, y})
