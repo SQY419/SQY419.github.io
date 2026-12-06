@@ -3328,8 +3328,8 @@
 <ul>
 <li>小素数试除 + Pollard-Rho 递归分解。</li>
 <li>试除按 7 位分块、30 轮步进（跳过 2/3/5 的倍数）计算余数，能处理 15 位以上的数。</li>
-<li><strong>20 位以上或找不到小因子</strong>时返回明确错误，而不是进入极慢的 Big Pollard-Rho。</li>
 <li><code>ifactor(0)</code> 直接返回 <code>0</code>。</li>
+<li>无法继续分解或者分解失败的因子会用括号包起来。</li>
 </ul>
 <h2 id="_3">相关<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../isprime/"><code>isprime</code></a> · <a href="../powmod/"><code>powmod</code></a></p>
