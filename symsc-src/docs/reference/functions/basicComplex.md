@@ -3,9 +3,9 @@
 复数的实部 / 虚部 / 共轭复数。
 
 设$t=a+b\mathrm{i}$，那么
-$\mathrm{re} t=a$, 
-$\mathrm{im} t=b$, 
-$\mathrm{conj} t=a-b\mathrm{i}$。
+$\mathrm{re}\, t=a$, 
+$\mathrm{im}\, t=b$, 
+$\mathrm{conj}\, t=a-b\mathrm{i}$。
 
 ## 示例
 ```
