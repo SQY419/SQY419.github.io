@@ -3201,6 +3201,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#oo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        oo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boolean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boolean
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nil
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3220,6 +3261,24 @@
 <p>这里有函数相关的详细说明。</p>
 <p>在终端里也可以用 <code>help(函数名)</code> 查看。</p>
 <p>点击左边菜单可展开哦。</p>
+<h2 id="oo">oo<a class="headerlink" href="#oo" title="Permanent link">&para;</a></h2>
+<p><code>oo</code> 是无穷大。<code>inf</code>、<code>Infinity</code> 可代替 <code>oo</code>。</p>
+<h2 id="boolean">Boolean<a class="headerlink" href="#boolean" title="Permanent link">&para;</a></h2>
+<p>symSc 支持布尔值 <code>true</code>、<code>false</code>。布尔值可参与计算。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>true + 1
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&gt; 2
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>1 / false
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>&gt; oo
+</code></pre></div>
+<h2 id="nil">nil<a class="headerlink" href="#nil" title="Permanent link">&para;</a></h2>
+<p><code>nil</code> 是空值。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nil
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; nil
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>cat({677, 43}, nil)
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>&gt; {677, 43}
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">说明</p>
 <p>示例里的 <code>&gt;</code> 是终端实际输出。没有写输出的条目只是用法示意。</p>
