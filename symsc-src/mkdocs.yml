@@ -65,10 +65,10 @@ nav:
           - expand: reference/functions/expand.md
           - collect: reference/functions/collect.md
           - factor: reference/functions/factor.md
+          - apart: reference/functions/apart.md
           - subst: reference/functions/subst.md
           - eval: reference/functions/eval.md
           - approx: reference/functions/approx.md
-          - apart: reference/functions/apart.md
       - 求解:
           - solve: reference/functions/solve.md
           - lsolve: reference/functions/lsolve.md
@@ -99,6 +99,8 @@ nav:
           - abs: reference/functions/abs.md
           - cat: reference/functions/cat.md
       - 基础数学:
+          - i: reference/functions/i.md
+          - re / im / conj: reference/functions/basicComplex.md
           - abs: reference/functions/abs.md
           - sqrt: reference/functions/sqrt.md
           - sgn: reference/functions/sgn.md
