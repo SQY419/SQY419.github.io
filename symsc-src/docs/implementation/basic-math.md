@@ -1,14 +1,19 @@
 # 基础数学
 
-对应函数：`sqrt`、`sin/cos/tan`、`exp/ln/log`、`mod/%`。
-
 ## 复数
 
 复数的内部节点是 `K.Complex`。这里，我们不考虑复数的多值性，那会很复杂。
 
-## 绝对值
+## 绝对值与 sgn
 
-通过简易的符号判定，绝对值能去除一定的绝对值符号。例如可判定$\sqrt{5}+1>0$。
+通过简易的符号判定，绝对值能去除一定的绝对值符号，`sgn`也是一样。例如可判定$\sqrt{5}+1>0$，于是：
+```
+abs(1+sqrt(5))
+> 1+sqrt(5)
+
+sgn(1+sqrt(5))
+> 1
+```
 
 ## 平方根
 
@@ -34,4 +39,4 @@ exp(ln(x))
 
 复参数使用欧拉公式 $\mathrm{e}^{\mathrm{i}x}=\cos x + \mathrm{i} \sin x$。
 
-对数则使用$\ln (a+b\mathrm{i})=\ln \left| a+b\mathrm{i} \right| + \mathrm{i} Arg( a+b\mathrm{i})$。
+对数则使用$\ln (a+b\mathrm{i})=\ln \left| a+b\mathrm{i} \right| + \mathrm{i} \arg( a+b\mathrm{i})$。
