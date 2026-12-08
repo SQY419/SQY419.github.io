@@ -2979,7 +2979,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        平方根
+        复数
       
     </span>
   </a>
@@ -2990,7 +2990,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三角函数
+        绝对值
       
     </span>
   </a>
@@ -3001,7 +3001,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        指数与对数
+        平方根
       
     </span>
   </a>
@@ -3012,7 +3012,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        取模
+        三角函数
       
     </span>
   </a>
@@ -3023,7 +3023,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        其他
+        指数与对数
       
     </span>
   </a>
@@ -3313,7 +3313,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        平方根
+        复数
       
     </span>
   </a>
@@ -3324,7 +3324,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三角函数
+        绝对值
       
     </span>
   </a>
@@ -3335,7 +3335,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        指数与对数
+        平方根
       
     </span>
   </a>
@@ -3346,7 +3346,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        取模
+        三角函数
       
     </span>
   </a>
@@ -3357,7 +3357,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        其他
+        指数与对数
       
     </span>
   </a>
@@ -3383,26 +3383,28 @@
 
 <h1 id="_1">基础数学<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>对应函数：<code>sqrt</code>、<code>sin/cos/tan</code>、<code>exp/ln/log</code>、<code>mod/%</code>。</p>
-<h2 id="_2">平方根<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>分子、分母分别提取最大平方因子，得到 <span class="arithmatex">\(\sqrt{n/d} = \frac{k}{m} \sqrt{\frac{n/k^2}{d/m^2}}\)</span>，剩余根式为 1 时直接返回有理数。数字超过 <code>MAX_SQRT = 1000000</code> 跳过化简。</p>
-<h2 id="_3">三角函数<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><code>sin</code>、<code>cos</code>、<code>tan</code> 的算法通过 DSL 和原生层实现，特殊角直接给出值。</p>
-<h2 id="_4">指数与对数<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_2">复数<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>复数的内部节点是 <code>K.Complex</code>。这里，我们不考虑复数的多值性，那会很复杂。</p>
+<h2 id="_3">绝对值<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>通过简易的符号判定，绝对值能去除一定的绝对值符号。例如可判定<span class="arithmatex">\(\sqrt{5}+1&gt;0\)</span>。</p>
+<h2 id="_4">平方根<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>分子、分母分别提取最大平方因子，得到 <span class="arithmatex">\(\sqrt{\frac{n}{d}} = \frac{k}{m} \sqrt{\frac{n/k^2}{d/m^2}}\)</span>，剩余根式为 1 时直接返回有理数。</p>
+<p>数字超过 <code>MAX_SQRT = 1000000</code> 跳过化简。</p>
+<p>复数平方根仅在确定时返回精确值，有变量不会轻易返回未知的值。</p>
+<h2 id="_5">三角函数<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><code>sin</code>、<code>cos</code>、<code>tan</code> 特殊角直接给出值。非特殊角用诱导公式等匹配化简。</p>
+<blockquote>
+<p><code>csc</code>/<code>sec</code>/<code>cot</code> 在解析时重写为 <code>1/sin</code>、<code>1/cos</code>、<code>cos/sin</code>。</p>
+</blockquote>
+<h2 id="_6">指数与对数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>exp</code>、<code>ln</code>、<code>log</code> 基于 DSL 与原生层，特殊参数直接给出值。模式匹配也有相关规则。例如：
+<li><code>exp</code>、<code>ln</code>、<code>log</code> 的特殊参数直接给出值。模式匹配也有相关规则。例如：
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>exp(ln(x))
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&gt; x
 </code></pre></div></li>
 </ul>
-<h2 id="_5">取模<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>mod</code> / <code>%</code> 为整数运算是取余数，支持负数。</li>
-<li>在解析和打印环节有特殊处理，保证结果一致。</li>
-</ul>
-<h2 id="_6">其他<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>csc</code>/<code>sec</code>/<code>cot</code> 在解析时重写为 <code>1/sin</code>、<code>1/cos</code>、<code>cos/sin</code>。</li>
-</ul>
+<p>复参数使用欧拉公式 <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}x}=\cos x + \mathrm{i} \sin x\)</span>。</p>
+<p>对数则使用<span class="arithmatex">\(\ln (a+b\mathrm{i})=\ln \left| a+b\mathrm{i} \right| + \mathrm{i} Arg( a+b\mathrm{i})\)</span>。</p>
 
 
 
