@@ -35,7 +35,7 @@ jobs:
       - name: Assemble site
         run: |
           rsync -a --exclude='.git' --exclude='.github' --exclude='symsc-src' --exclude='_site' ./ _site/
-          mkdocs build -f symsc-src/mkdocs.yml --strict -d _site/symsc
+          mkdocs build -f symsc-src/mkdocs.yml --strict -d "$GITHUB_WORKSPACE/_site/symsc"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
