@@ -9,36 +9,64 @@ hide:
 
 <h2>symSC</h2>
 
-<p>Computer Algebra System written in Scratch.</p>
+<p>CAS written in Scratch.</p>
 
-<p>用 <a href="https://github.com/aspizu/goboscript">GoboScript</a> 编写、可编译到原版 Scratch 3.0 的符号计算引擎。<br>
-无第三方扩展依赖。</p>
+<p>用 <a href="https://github.com/aspizu/goboscript">GoboScript</a> 编写的、可编译到原版 Scratch 3.0 的符号计算引擎。没有使用第三方扩展。<br>
+</p>
 </div>
 
-[▶ 打开在线版](symSC.html){ .md-button .md-button--primary target="_blank" rel="noopener" }
+[▶ 在线版](symSC.html){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
-## 它能做什么
+## 它能做什么？
 
-支持有理数、任意精度整数、大浮点数、多项式、根式、三角、微分、极限、向量/矩阵/嵌套列表、变量定义等。
-
-```text
-simplify(2*x + 3*x - x)
-> 4*x
-
-diff(x^x, x)
-> x^x + ln(x)*x^x
-
-sqrt(8/9)
-> 2/3*sqrt(2)
-
-limit(sqrt(1+x^2)/x, x, oo)
-> 1
-
-(1+sqrt(2))^50
-> 4866752642924153522*sqrt(2) + 6882627592338442563
+任意精度整数，大浮点数
+```
+2^100000+1
+approx(2^(10000/3))
 ```
 
-!!! note "和旧版的区别"
+多项式、根式
+```
+x^2+1
+sqrt(1+x)
+```
+
+三角
+```
+sin(x)+cos(y)
+```
+
+微分，不定积分，定积分
+```
+diff(x^x)
+integrate(x*e^x/(x+1)^2)
+```
+
+极限
+```
+limit((1+1/x)^x,x,oo)
+```
+
+向量，矩阵，嵌套列表
+```
+{[[1,5],[4,3]],6}
+```
+
+代数操作
+```
+simplify(2*x + 3*x - x)
+> 4*x
+```
+
+变量定义，等。
+
+## 特色
+
+- 只使用画笔扩展。
+- 数学输出由ReSTeX提供。
+- 高性能。
+
+!!! note "旧版"
     旧版 [symSc](https://github.com/SQY419/Beta-Math/tree/main/symSC) 现在的版本比旧版强得多。
 
 仓库：[SQY419/symSC](https://github.com/SQY419/symSC)
