@@ -1,4 +1,4 @@
 {
   "installCommand": "echo skip",
-  "buildCommand": "python3 -m pip install --quiet --user mkdocs-material==9.8.2 && python3 -m mkdocs build -f symsc-src/mkdocs.yml --strict"
+  "buildCommand": "python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q mkdocs-material==9.8.2 && /tmp/venv/bin/mkdocs build -f symsc-src/mkdocs.yml --strict"
 }
