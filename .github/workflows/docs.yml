@@ -1,4 +1,7 @@
-name: Build symSC docs
+name: Verify symSC docs
+
+# 站点由 Vercel 在构建时生成（见 vercel.json），这里只做校验，
+# 不再把产物 commit 回仓库，避免「构建 -> 提交 -> 再部署」的双倍部署。
 
 on:
   push:
@@ -8,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: symsc-docs
@@ -29,17 +32,5 @@ jobs:
       - name: Install MkDocs Material
         run: pip install "mkdocs-material==9.8.2"
 
-      - name: Build site
-        run: mkdocs build -f symsc-src/mkdocs.yml --strict
-
-      - name: Commit built site
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add symsc
-          if git diff --cached --quiet; then
-            echo "站点没有变化，跳过提交"
-          else
-            git commit -m "docs: 自动构建 $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
-          fi
+      - name: Build (verify only)
+        run: mkdocs build -f symsc-src/mkdocs.yml --strict --site-dir /tmp/site-out
