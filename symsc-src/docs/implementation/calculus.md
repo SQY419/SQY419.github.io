@@ -19,18 +19,22 @@ $1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)
 复合函数尝试展开，例如 
 
 $$
-\lim_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}
+\lim_{x \to 0}\frac{\sin(\tan(x)) - \tan(\sin(x))}{x^7}=-\frac{1}{30}
 $$
 
 
-## 简易符号积分
+## 符号积分
 
-待积分的式子首先会经过化简、展开。
+这里只实现了简易符号积分。待积分的式子首先会经过化简、展开。然后做线性拆分
 
-- 线性拆分；幂函数 $x^n \to \frac{x^{n+1}}{n+1}$，$n=-1 → \ln(\left| x \right|)$；
-- 线性换元 $u = ax+b$ 统一除以 $a$，覆盖幂、`sin/cos/tan/exp/ln/sqrt`；
-- 积分表
-- 多项式乘积先 `expand` 再逐项积分。
+$$
+\int f+g=\int f+\int g
+$$
+
+然后线性换元$u=ax+b$，再查积分表，例如幂函数 
+$$
+\int x^n \mathrm{d}x \to \frac{x^{n+1}}{n+1}
+$$
 
 ## 对数换元
 
