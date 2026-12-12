@@ -13,21 +13,24 @@ L'Hôpital 得 $\frac12$。
 如果 L'Hôpital 失败了，那么尝试逐阶导数比较最低非零阶。
 
 $1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)$。
-  例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$。
 
-复合函数尝试展开，例如 $\lim_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}$
+例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$。
+
+复合函数尝试展开，例如 
+
+$$
+\lim_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}
+$$
 
 
 ## 简易符号积分
 
-`integrate(expr[, var])` 的算法在 `lang/integrate.sl`，原生层 `lib/integrate.gs` 只提供线性分解与函数构造。
+待积分的式子首先会经过化简、展开。
 
 - 线性拆分；幂函数 $x^n \to \frac{x^{n+1}}{n+1}$，$n=-1 → \ln(\left| x \right|)$；
 - 线性换元 $u = ax+b$ 统一除以 $a$，覆盖幂、`sin/cos/tan/exp/ln/sqrt`；
 - 积分表
 - 多项式乘积先 `expand` 再逐项积分。
-
-
 
 ## 对数换元
 
