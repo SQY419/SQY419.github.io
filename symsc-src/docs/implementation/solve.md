@@ -21,13 +21,13 @@ x = -\frac{b}{a}
 $$
 与二次
 $$
-D = b^2 - 4ac, D<0 \to \left{ \right}(\mathrm{csolve}会给复根), D=0 \to \frac{-b}{2a}, D>0 \to \frac{-b \pm \sqrt{D}}{2a}
+D = b^2 - 4ac, D<0 \to \{ \}(\mathrm{csolve}会给复根), D=0 \to \frac{-b}{2a}, D>0 \to \frac{-b \pm \sqrt{D}}{2a}
 $$
-> 显然，公式法解多项式方程是有局限性的。例如 Cardano 公式解下面方程 $8x^3-6x+1=0$，得到的三次根号下居然有复数。而这个方程的根分别是$\sin10^\circ,\qquad \sin50^\circ,\qquad -\sin70^\circ,$。目前，化简器没有实现对此类式子的处理，这是不好的。这个方程还需要更好的求解方法。
+> 显然，公式法解多项式方程是有局限性的。例如 Cardano 公式解下面方程 $8x^3-6x+1=0$，得到的三次根号下居然有复数。而这个方程的根分别是$\sin10^\circ,\quad \sin50^\circ,\quad -\sin70^\circ,$。目前，化简器没有实现对此类式子的处理，这是不好的。这个方程还需要更好的求解方法。
 
 下面举一个因式分解解决 `csolve` 的例子。
 $$
-解方程 \quad x^5+x+1=0.
+x^5+x+1=0.
 $$
 
 变形得 $x^5+x+1=x^5-x^2+x^2+x+1
@@ -46,6 +46,7 @@ symSC 解此方程也是先调用 `factor`，解出三次单位方程后约去�
 步骤是：首先写出增广矩阵 $[A\mid b]$，然后从左到右选主元，用主元消去其下方的元素。得到行阶梯形后，从最后一个非零行开始回代。若出现 $[0\ \cdots\ 0\mid c]$ 且 $c \ne 0$，则**无解**。若出现全零行，则可能有**自由变量**。
 
 例如解方程组
+
 $$
 \begin{cases}
 x+2y+z=2,\\
@@ -53,7 +54,9 @@ x+2y+z=2,\\
 x+y+2z=3.
 \end{cases}
 $$
+
 它的增广矩阵是
+
 $$
 \left[
 \begin{array}{ccc|c}
@@ -63,12 +66,16 @@ $$
 \end{array}
 \right]
 $$
+
 首先消去第一列下方元素
+
 $$
 R_2\leftarrow R_2-2R_1,\qquad
 R_3\leftarrow R_3-R_1
 $$
+
 得
+
 $$
 \left[
 \begin{array}{ccc|c}
@@ -78,11 +85,15 @@ $$
 \end{array}
 \right]
 $$
+
 然后消去第二列下方元素
+
 $$
 R_3\leftarrow R_3+R_2
 $$
+
 得
+
 $$
 \left[
 \begin{array}{ccc|c}
@@ -92,23 +103,16 @@ $$
 \end{array}
 \right]
 $$
+
 已经是上三角形。
-$$
-最后回代，由第三行：
-$$
-2z=4\Rightarrow z=2.
-$$
-由第二行：
-$$
-y+z=3\Rightarrow y+2=3\Rightarrow y=1.
-$$
-由第一行：
-$$
-x+2y+z=2
-\Rightarrow x+2+2=2
-\Rightarrow x=-2.
-$$
+
+最后回代，由第三行 $ 2z=4\Rightarrow z=2$
+
+由第二行 $y+z=3\Rightarrow y+2=3\Rightarrow y=1$
+由第一行 $x+2y+z=2 \Rightarrow x+2+2=2 \Rightarrow x=-2$
+
 因此解为
+
 $$
 x=-2,\quad y=1,\quad z=2.
 $$
