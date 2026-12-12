@@ -5,7 +5,7 @@
 要求极限的表达式首先经过化简、合并。极限会尝试带入。如果遇到分母为0，那么尝试 L'Hôpital。例如：
 
 $$
-\limit_{x \to 0} \frac{1}{\ln(1+x)}-\frac{1}{x}
+\lim_{x \to 0} \frac{1}{\ln(1+x)}-\frac{1}{x}
 $$
 
 L'Hôpital 得 $\frac12$。
@@ -15,7 +15,7 @@ L'Hôpital 得 $\frac12$。
 $1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)$。
   例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$。
 
-复合函数尝试展开，例如 $\limit_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}$
+复合函数尝试展开，例如 $\lim_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}$
 
 
 ## 简易符号积分
