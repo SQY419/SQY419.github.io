@@ -51,6 +51,26 @@ $$
 
 当 $b = 0$ 时，$\gcd(a, 0) = a$，此时 $a$ 即为答案。
 
+```goboscript
+func nt_gcd(a, b) {
+    local x = nt_small_value($a);
+    local okx = nt_small_ok;
+    local y = nt_small_value($b);
+    if okx and nt_small_ok {
+        x = abs(x);
+        y = abs(y);
+        until y == 0 {
+            local t = x % y;
+            x = y;
+            y = t;
+        }
+        return x & "";
+    }
+    bi_gcd_str nt_abs($a), nt_abs($b);
+    return bi_gcd_str;
+}
+```
+
 
 ### gcd 笑传之猜猜吧
 这说的是启发式 gcd，用于一元多项式 gcd。假设一元多项式$P(x),Q(x)$，它们的最大公因式次数不超过$P,Q$中次数较大者的次数。只需要随机选任意多的“好的”$x$，就能通过计算这些$P(x),Q(x)$的$\gcd$，猜出$\gcd(P,Q)$的表达式。因为数值**大概率**会保持原多项式的某些特征。
