@@ -170,3 +170,167 @@ $$
 ## lsolve
 
 同上 多元方程 - 一次方程组。
+
+## 其他内容
+
+### Cardano 公式是如何推导的？
+
+一般三次方程经过换元可以消去二次项。
+
+设
+
+$$
+ax^3+bx^2+cx+d=0,\qquad a\ne 0.
+$$
+
+两边除以 $a$，得
+
+$$
+x^3+\frac{b}{a}x^2+\frac{c}{a}x+\frac{d}{a}=0.
+$$
+
+作代换
+
+$$
+x=y-\frac{b}{3a},
+$$
+
+消去二次项，得到
+
+$$
+y^3+py+q=0,
+$$
+
+其中
+
+$$
+p=\frac{3ac-b^2}{3a^2},\qquad
+q=\frac{2b^3-9abc+27a^2d}{27a^3}.
+$$
+
+因此只需求解简化三次方程
+
+$$
+y^3+py+q=0.
+$$
+
+令
+
+$$
+y=u+v
+$$
+
+则
+
+$$
+(u+v)^3=u^3+v^3+3uv(u+v)
+$$
+
+于是
+
+$$
+y^3-3uvy-(u^3+v^3)=0.
+$$
+
+与
+
+$$
+y^3+py+q=0
+$$
+
+比较系数，令
+
+$$
+-3uv=p,\qquad -(u^3+v^3)=q
+$$
+
+即
+
+$$
+uv=-\frac{p}{3},\qquad u^3+v^3=-q
+$$
+
+设
+
+$$
+U=u^3,\qquad V=v^3
+$$
+
+则
+
+$$
+U+V=-q,\qquad UV=(uv)^3=\left(-\frac{p}{3}\right)^3=-\frac{p^3}{27}
+$$
+
+所以 $U,V$ 是二次方程
+
+$$
+t^2+qt-\frac{p^3}{27}=0
+$$
+
+的两个根。因此
+
+$$
+U,V=\frac{-q\pm\sqrt{q^2+\frac{4p^3}{27}}}{2}
+=-\frac{q}{2}\pm\sqrt{\Delta},
+$$
+
+其中
+
+$$
+\Delta=\frac{q^2}{4}+\frac{p^3}{27}
+$$
+
+于是可以取
+
+$$
+u^3=-\frac{q}{2}+\sqrt{\Delta},\qquad
+v^3=-\frac{q}{2}-\sqrt{\Delta}
+$$
+
+为了保证 $uv=-\dfrac{p}{3}$，可先取 $u$ 为 $u^3$ 的任一立方根，再令
+
+$$
+v=-\frac{p}{3u}
+$$
+
+令
+
+$$
+\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt{3}}2 i,
+$$
+
+则
+
+$$
+1,\omega,\omega^2
+$$
+
+为三次单位根，且
+
+$$
+\omega^3=1,\qquad 1+\omega+\omega^2=0
+$$
+
+简化三次方程的三个根为
+
+$$
+y_k=\omega^k u+\omega^{-k}v,
+\qquad k=0,1,2
+$$
+
+即
+
+$$
+\begin{aligned}
+y_0&=u+v,\\
+y_1&=\omega u+\omega^2v,\\
+y_2&=\omega^2u+\omega v
+\end{aligned}
+$$
+
+原方程的三个根为
+
+$$
+x_k=y_k-\frac{b}{3a},\qquad k=0,1,2
+$$
