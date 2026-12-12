@@ -297,7 +297,7 @@ $$
 令
 
 $$
-\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt{3}}2 i,
+\omega=e^{2\pi \mathrm{i}/3}=-\frac12+\frac{\sqrt{3}}2 \mathrm{i},
 $$
 
 则
