@@ -2,12 +2,21 @@
 
 ## 极限
 
-要求极限的表达式首先经过化简、合并。极限会尝试带入，如果失败，尝试下面步骤。
+要求极限的表达式首先经过化简、合并。极限会尝试带入。如果遇到分母为0，那么尝试 L'Hôpital。例如：
 
-- **极点**：分母趋 0 而分子非 0 时，逐次求导确定零点阶数。偶数阶给 $\infty$，奇数阶报两侧不同。例如$\frac{x^2-x+1}{(x-1)^2} \to \infty$。
-- **1^∞**：先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)$。
-  例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$ 走这条路径。
-- **洛必达**：$\frac{1}{\ln(1+x)}-\frac{1}{x}$洛必达得 $\frac{1}{2}$。
+$$
+\limit_{x \to 0} \frac{1}{\ln(1+x)}-\frac{1}{x}
+$$
+
+L'Hôpital 得 $\frac12$。
+
+如果 L'Hôpital 失败了，那么尝试逐阶导数比较最低非零阶。
+
+$1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)$。
+  例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$。
+
+复合函数尝试展开，例如 $\limit_{x \to 0}\frac{sin(tan(x)) - tan(sin(x))}{x^7}=-\frac{1}{30}$
+
 
 ## 简易符号积分
 
