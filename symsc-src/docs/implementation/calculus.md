@@ -36,21 +36,21 @@ $$
 \int x^n \mathrm{d}x \to \frac{x^{n+1}}{n+1}
 $$
 
-## 对数换元
+如果积分表不起作用了，那么就尝试下面的方法。
 
- 识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$，例如 $\int \ln(\ln x)/x \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$；
+### 对数换元
 
-## 有理函数积分
+识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$。例如 $\int \frac{\ln(\ln x)}{x} \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$。
 
-### 第一层：单个线性因子幂
+### 有理函数积分
 
-$\int \frac{Ax+B}{ax+b}^n \mathrm{d}x$ 拆成 $\frac{A/a}{(ax+b)^{n-1}} + \frac{B - Ab/a}{(ax+b)^n}$ 再用幂函数积分，例如 $\frac{x}{(1-x)^3}$、$\frac{x}{(2x+1)^3}$、$\frac{x}{1-x}$。
+单个线性因子幂会进行拆分， $\int \frac{Ax+B}{ax+b}^n \mathrm{d}x$ 拆成 $\frac{A/a}{(ax+b)^{n-1}} + \frac{B - Ab/a}{(ax+b)^n}$ 再用幂函数积分。
 
-### 互异线性因子部分分式
+例如 $\frac{x}{(1-x)^3}$、$\frac{x}{(2x+1)^3}$、$\frac{x}{1-x}$。
 
-分母分解为互异一次因子时，按 $A_i = \frac{P(r_i)}{Q'(r_i)}$ 求系数再逐项积分，支持 $\frac{1}{x^2-1}$、$\frac{x}{x^2-1}$ 等。
+分母分解为互异一次因子时，按 $A_i = \frac{P(r_i)}{Q'(r_i)}$ 求系数再逐项积分，例如 $\frac{1}{x^2-1}$、$\frac{x}{x^2-1}$ 等。
 
-## 通用部分分式
+### 通用部分分式
 
 `integ_rational_partial` 把有理函数积分补全到分母可分解为一次/二次有理因子：
 
