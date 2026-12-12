@@ -2,11 +2,9 @@
 
 ## ifactor
 
-认为 $\text{ifactor}(0)$ 应当返回 $0$。
+认为 $\text{ifactor}(0)=0$。
 
 15 位以上先做 30 万以内小因子试除，20 位以上或找不到小因子时保留未分解部分。
-
-例如： $\text{ifactor}(2^{64}+1)$，`nt_ trial_factor` 按 7 位分块、30 轮步进算余数，找到 $274177$ 后递归分解余项。
 
 ## isprime
 
@@ -27,7 +25,7 @@ Miller–Rabin 是一种基于模幂运算的**概率性**素性测试算法，�
 
 > 判断 $n=221$ 是否为素数。
 
-分解 $n-1，$220=2^2\times 55$，因此 $s=2,\quad d=55$。
+分解 $n-1$，$220=2^2 \times 55$，因此 $s=2,\quad d=55$。
 
 取 $a=2$ 计算模幂，$x=2^{55}\bmod 221=32$，又因为 $32\neq1$ 且 $32\neq220$，继续测试。
 
@@ -80,7 +78,7 @@ $x$不是足够大或者足够随机就是好的。
 
 Kronecker 替换法将多元多项式问题转化为一元多项式问题。通过足够大的进制，就能将多元多项式的指数向量编码成一个整数指数，从而把多元多项式映射为一元多项式。
 
-例如，对于二元多项式 $f(x,y)=\sum_{i,j}a_{ij}x^iy^j$，选择一个足够大的整数 $B$；，进行 $x\mapsto t,\ y\mapsto t^B$ 替换，得到：
+例如，对于二元多项式 $f(x,y)=\sum_{i,j}a_{ij}x^iy^j$，选择一个足够大的整数 $B$，进行 $x\mapsto t,\ y\mapsto t^B$ 替换，得到：
 
 $$
 \begin{aligned}
@@ -101,19 +99,30 @@ $$
 
 这相当于用 $B$ 进制编码指数向量。
 
-设$f(x,y)=g(x,y)u(x,y), h(x,y)=g(x,y)v(x,y)$，经过 Kronecker 替换得到
-$F(t)=G(t)U(t), H(t)=G(t)V(t)$。
+设
 
-因此 $G(t)\mid \gcd(F(t),H(t))$。也就是说，原多元多项式的公因子经过替换后，一定是对应一元多项式的公因子。
+$$
+\begin{aligned}
+f(x,y)&=g(x,y)u(x,y), \\
+h(x,y)&=g(x,y)v(x,y)
+\end{aligned}
+$$
+
+经过 Kronecker 替换得到
+
+$$
+\begin{aligned}
+F(t)&=G(t)U(t), \\
+H(t)&=G(t)V(t)
+\end{aligned}
+$$。
+
+因此 $G(t) \mid \gcd(F(t),H(t))$。也就是说，原多元多项式的公因子经过替换后，一定是对应一元多项式的公因子。
 
 但是需要**注意**：
 
 $$
-\boxed{
-\gcd(f(t,t^B),h(t,t^B))
-\neq
-\gcd(f,h)(t,t^B)
-}
+\gcd(f(t,t^B),h(t,t^B)) \neq \gcd(f,h)(t,t^B)
 $$
 
 一般不能直接把一元 gcd 逆替换，就认为得到了多元 gcd，因为替换可能产生新的公因子。
@@ -134,4 +143,4 @@ $$
 
 > $f(x,y)=x-y, h(x,y)=x^2-y^2$。
 
-原多元 gcd 为$\gcd(f,h)=x-y$,如果取 $B=1$，替换$x\mapsto t,\ y\mapsto t$，那么$F(t)=t-t=0, H(t)=t^2-t^2=0$，一元 gcd 无法提供有效信息。
+答案为$\gcd(f,h)=x-y$，如果取 $B=1$，替换$x\mapsto t,\ y\mapsto t$，那么$F(t)=t-t=0, H(t)=t^2-t^2=0$，一元 gcd 无法提供有效信息。
