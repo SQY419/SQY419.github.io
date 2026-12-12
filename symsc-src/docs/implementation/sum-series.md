@@ -12,9 +12,36 @@ $$
 
 约定上限比下限大 $b \leq e$。边界数值上下界按大小交换。非多项式通项或者不支持的内容保留原始形式不变。
 
-1. `lang/sum.sl`层：把通项看成关于求和变量的多项式，用 Faulhaber 公式组合 $\sum_{k=1}^{n} k^p$，得到 $\sum_{x=b}^{e} f(x) = S(e) - S(b-1)$。
-2. **原生层**（`lib/symsum.gs`）：`sym_prep` 复用多项式后端，把通项展开成关于 $x$ 的系数；其他变量作为符号系数；`sym_bern_init` 用有理数递推生成 Bernoulli 数；`sym_faul_coef(p,j)` 给出 $n^{p+1-j}$ 的系数；`sym_simp` 负责展开/化简闭式。
-3. **接入**：`sum_range` 先调 `symsum_try`，成功用闭式，失败回落到数值循环。数值多项式区间也走闭式。
+把通项看成关于求和变量的多项式
+   $$
+   f(x)=\sum_{p=0}^{d} c_p x^p,
+   $$
+用 Faulhaber 公式组合 $\sum_{k=1}^{n} k^p$，得到
+   $$
+   \sum_{x=b}^{e} f(x)=S(e)-S(b-1),
+   S(n)=\sum_{k=1}^{n} f(k).
+   $$
+利用线性性：
+   $$
+   \sum_{k=1}^{n} f(k)=\sum_{p=0}^{d} c_p \sum_{k=1}^{n} k^p.
+   $$
+gs 层 `sym_bern_init` 用有理数递推生成 Bernoulli 数
+   $$
+   B_0=1,\sum_{j=0}^{m}\binom{m+1}{j}B_j=0\quad(m\ge1),
+   $$
+   
+> 约定 $B_1=-\frac12$。
+
+Faulhaber 公式为
+   $$
+   \sum_{k=1}^{n} k^p
+   =\frac{1}{p+1}\sum_{j=0}^{p}(-1)^j\binom{p+1}{j}B_j\,n^{p+1-j},
+   $$
+故 `sym_faul_coef(p,j)` 给出 $n^{p+1-j}$ 的系数
+   $$
+   \frac{(-1)^j}{p+1}\binom{p+1}{j}B_j.
+   $$
+
 
 ## 指数 / 几何求和
 
