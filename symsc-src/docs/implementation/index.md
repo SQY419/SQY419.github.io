@@ -10,3 +10,5 @@ symSC 的实现按功能分支分组。下文详述各分组的算法、实现�
 - [容器](container.md)
 - [基础数学](basic-math.md)
 - [系统](system.md)
+
+> 这里面看似很复杂的内容，其实都能在 Scratch 中实现。
