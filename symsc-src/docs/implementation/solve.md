@@ -37,10 +37,12 @@ $$
 x=\frac{-b\pm\sqrt{\Delta}}{2a}
 $$
 即：
+
 $$
 x_1=\frac{-b+\sqrt{b^2-4ac}}{2a},\qquad
 x_2=\frac{-b-\sqrt{b^2-4ac}}{2a}
 $$
+
 判别式情况：
 
 - $\Delta>0$：有两个不相等的实数根；
