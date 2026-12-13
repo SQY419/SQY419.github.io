@@ -14,7 +14,9 @@ L'Hôpital 得 $\frac12$。
 
 $1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)$。
 
-例如：$\left(1+\frac{2}{x}\right)^x$、$\left(\frac{2x+3}{2x+1}\right)^{x+1}$、$\left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$。
+例如
+
+$$\lim_{x \to 0} \left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}} = \sqrt[3]{abc}$$。
 
 复合函数尝试展开，例如 
 
@@ -22,6 +24,7 @@ $$
 \lim_{x \to 0}\frac{\sin(\tan(x)) - \tan(\sin(x))}{x^7}=-\frac{1}{30}
 $$
 
+直接求导会非常麻烦，产生大量节点，导致爆内存。
 
 ## 符号积分
 
@@ -47,7 +50,7 @@ $$
 对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $U′ = $`diff_expr(U, x)`，检验 $e\cdot U - U' = 0$。若成立，则
 
 $$
- \int e\,dx = \int \frac{U'}{U}dx = \ln|U|
+\int e\, \mathrm{d}x = \int \frac{U'}{U} \mathrm{d}x = \ln|U|
 $$
 
 对数换元识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$。例如 $\int \frac{\ln(\ln x)}{x} \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$。
@@ -58,17 +61,49 @@ $$
 
 例如 $\frac{x}{(1-x)^3}$、$\frac{x}{(2x+1)^3}$、$\frac{x}{1-x}$。
 
-分母分解为互异一次因子时，按 $A_i = \frac{P(r_i)}{Q'(r_i)}$ 求系数再逐项积分，例如 $\frac{1}{x^2-1}$、$\frac{x}{x^2-1}$ 等。
+分母分解为互异一次因子时，按 $A_i = \frac{P(r_i)}{Q'(r_i)}$ 求系数再逐项积分。例如 $\frac{1}{x^2-1}$，$\frac{x}{x^2-1}$ 等。
 
 ### 通用部分分式
 
-`integ_rational_partial` 把有理函数积分补全到分母可分解为一次/二次有理因子：
+`integ_rational_partial` 把有理函数积分补全到分母可分解为一次/二次有理因子。
 
-1. **展平分式**：沿乘积树把 $\frac{1}{x(x+1)}$、$\frac{1}{x^2}$、负整数幂拆成分子/分母；
-2. **假分式**：一元多项式长除法，商逐项积分，余式进入部分分式；
-3. **分母分解**把因子归一化成首一多项式，并按 `nd_sig` 合并重根，总次数必须等于分母次数；
-4. **系数**：每个 $f_i^k$ 列未知量（一次一个、二次两个），以 $Q/f_i^k$ 为基构造线性方程组，带行交换的高斯-约当消元；
-5. **逐项积分**：$\frac{A}{(x-r)^k}$：$k=1$ 对数，$k>1$ 幂函数；$\frac{Bx+C}{(x^2+bx+c)^k}$ 则先拆出 $\frac{B}{2}f'$，剩余用递推 $I_k = \frac{2x+b}{(k-1)D f^{k-1}} + 2 \frac{2k-3}{(k-1)D} I_{k-1}, D = 4c-b^2$；$D>0$ 用反正切，$D<0$ 用对数比值。
+积分器沿乘积树把 $\frac{1}{x(x+1)}$、$\frac{1}{x^2}$、负整数幂拆成分子、分母，然后一元多项式长除法，商逐项积分，余式进入部分分式 `apart`。分母分解把因子归一化成首一多项式，合并重根，总次数必须等于分母次数。再给每个系数 $f_i^k$ 列未知量，以 $Q/f_i^k$ 为基构造线性方程组，带行交换的 Gauss-Jordan 消元，最后逐项积分。
+
+对于$\frac{A}{(x-r)^k}$
+- $k=1$ 对数
+- $k>1$ 幂函数
+
+$\frac{Bx+C}{(x^2+bx+c)^k}$ 先拆出 $\frac{B}{2}f'$，剩余用递推 $I_k = \frac{2x+b}{(k-1)D f^{k-1}} + 2 \frac{2k-3}{(k-1)D} I_{k-1}, D = 4c-b^2$。$D>0$ 用反正切，$D<0$ 用对数比值。
+
+### 指数-有理 ansatz
+
+处理
+
+$$
+ \int e^{ax}\frac{px+q}{(x+c)^2}\, \mathrm{d}x
+$$
+
+设原函数形式为
+$F(x)=e^{ax}\frac{B}{x+c}$
+求导得
+$$
+\begin{aligned}
+ F'&=e^{ax}\left(\frac{aB}{x+c}-\frac{B}{(x+c)^2}\right)
+   &=e^{ax}\frac{aB(x+c)-B}{(x+c)^2}
+\end{aligned}
+
+与被积式比较分子 $px+q = aB(x+c)-B$ ，比较系数得
+$$
+B=\frac{p}{a},\, q=B(ac-1)
+$$
+
+当条件 $q = B(ac−1)$成立时，
+$$
+\begin{aligned}
+ \int e^{ax}\frac{px+q}{(x+c)^2} \mathrm{d}x
+ = e^{ax}\frac{B}{x+c}
+ \end{aligned
+$$
 
 ## 定积分
 
