@@ -43,11 +43,11 @@ $$
 
 ### 积化和差
 
-调用 `tlinear` 把乘积变成和差，然后使用线性换元。例如 $\int \sin x \cos x \mathrm{d} x$。
+调用 `tlinear` 把乘积变成和差，然后使用线性换元。例如 $\int \sin x \cos x \mathrm{d} x$ 中 $\sin x \cos x \to \frac12\sin(2x)$。
 
 ### 对数换元与启发式对数导数
 
-对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $U′ = $ `diff_expr(U, x)`，检验 $e\cdot U - U' = 0$。若成立，则
+对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $U′ = \frac{\mathrm{d}}{\mathrm{d}x} U$，检验 $e\cdot U - U' = 0$。若成立，则
 
 $$
 \int e\, \mathrm{d}x = \int \frac{U'}{U} \mathrm{d}x = \ln|U|
