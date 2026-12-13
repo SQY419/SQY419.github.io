@@ -16,7 +16,9 @@ $1^\infty$ 型先求 $\lim f = 1$，再用 $u = f-1$ 化到 $\exp(\lim g\cdot u)
 
 例如
 
-$$\lim_{x \to 0} \left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}} = \sqrt[3]{abc}$$。
+$$
+\lim_{x \to 0} \left(\frac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}} = \sqrt[3]{abc}
+$$
 
 复合函数尝试展开，例如 
 
