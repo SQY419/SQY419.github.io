@@ -49,7 +49,7 @@ $$
 
 ### 对数换元与启发式对数导数
 
-对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，数量上限 96，并计算 $ U'=\frac{\mathrm{d}}{\mathrm{d}x} U $ ，检验 $e\cdot U - U' = 0$。若成立，则
+对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，数量上限 96，并计算 $U'$ 是 $U$ 的导数，检验 $e\cdot U - U' = 0$。若成立，则
 
 $$
 \int e\, \mathrm{d}x = \int \frac{U'}{U} \mathrm{d}x = \ln|U|
