@@ -47,7 +47,7 @@ $$
 
 ### 对数换元与启发式对数导数
 
-对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $U′ = \frac{\mathrm{d}}{\mathrm{d}x} U$，检验 $e\cdot U - U' = 0$。若成立，则
+对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $ U' = \frac{\mathrm{d}}{\mathrm{d}x} U$，检验 $e\cdot U - U' = 0$。若成立，则
 
 $$
 \int e\, \mathrm{d}x = \int \frac{U'}{U} \mathrm{d}x = \ln|U|
@@ -83,14 +83,14 @@ $$
  \int e^{ax}\frac{px+q}{(x+c)^2}\, \mathrm{d}x
 $$
 
-设原函数形式为
-$F(x)=e^{ax}\frac{B}{x+c}$
-求导得
+类型，设原函数形式为$F(x)=e^{ax}\frac{B}{x+c}$，求导得
+
 $$
 \begin{aligned}
  F'&=e^{ax}\left(\frac{aB}{x+c}-\frac{B}{(x+c)^2}\right)
    &=e^{ax}\frac{aB(x+c)-B}{(x+c)^2}
 \end{aligned}
+$$
 
 与被积式比较分子 $px+q = aB(x+c)-B$ ，比较系数得
 $$
