@@ -42,9 +42,15 @@ $$
 
 调用 `tlinear` 把乘积变成和差，然后使用线性换元。例如 $\int \sin x \cos x \mathrm{d} x$。
 
-### 对数换元
+### 对数换元与启发式对数导数
 
-识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$。例如 $\int \frac{\ln(\ln x)}{x} \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$。
+对数型 $\int \frac{U'}{U}$，从被积式中收集 `ln`、`exp`、`sqrt`、多项式等子表达式作为候选 $U$，候选数量上限 96，计算 $U′ = $`diff_expr(U, x)`，检验 $e\cdot U - U' = 0$。若成立，则
+
+$$
+ \int e\,dx = \int \frac{U'}{U}dx = \ln|U|
+$$
+
+对数换元识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$。例如 $\int \frac{\ln(\ln x)}{x} \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$。
 
 ### 有理函数积分
 
