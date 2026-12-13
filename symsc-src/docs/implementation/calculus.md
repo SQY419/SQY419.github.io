@@ -38,6 +38,10 @@ $$
 
 如果积分表不起作用了，那么就尝试下面的方法。
 
+### 积化和差
+
+调用 `tlinear` 把乘积变成和差，然后使用线性换元。例如 $\int \sin x \cos x \mathrm{d} x$。
+
 ### 对数换元
 
 识别 $\int g'(x) \cdot \ln(g(x)) \mathrm{d}x = g \ln g - g$。例如 $\int \frac{\ln(\ln x)}{x} \mathrm{d}x = \ln x \cdot \ln \ln x - \ln x$。
@@ -78,7 +82,7 @@ var ig_wk0 = 0.2094821410847278;
 无穷端点中，$[a,\infty)$ 用 $x=a+\frac{t}{1-t}$，$(-\infty,b]$ 用 $x=b-\frac{t}{1-t}$，$(-\infty,\infty)$ 用 $x=\frac{t}{1-t^2}$。Jacobian 在采样时乘上。
 
 单端点奇异用 $x=a+(b-a)t^4$，把 $\frac{1}{\sqrt{t}}$、$\ln t$ 变成较光滑的被积函数。
-双端点奇异用余弦变换$x=a+(b-a)\frac{(1-\cos(\pi t))}{2}$。
+双端点奇异用余弦变换$x=a+(b-a)\frac{1-\cos(\pi t)}{2}$。
 
 ## 求导
 
