@@ -54,7 +54,7 @@ $$
 
 `integ_rational_partial` 把有理函数积分补全到分母可分解为一次/二次有理因子：
 
-1. **展平分式**：沿乘积树把 $(x(x+1))^{-1}$、$\frac{1}{x^2}$、负整数幂拆成分子/分母；
+1. **展平分式**：沿乘积树把 $\frac{1}{x(x+1)}$、$\frac{1}{x^2}$、负整数幂拆成分子/分母；
 2. **假分式**：一元多项式长除法，商逐项积分，余式进入部分分式；
 3. **分母分解**把因子归一化成首一多项式，并按 `nd_sig` 合并重根，总次数必须等于分母次数；
 4. **系数**：每个 $f_i^k$ 列未知量（一次一个、二次两个），以 $Q/f_i^k$ 为基构造线性方程组，带行交换的高斯-约当消元；
@@ -78,16 +78,14 @@ var ig_wk0 = 0.2094821410847278;
 无穷端点中，$[a,\infty)$ 用 $x=a+\frac{t}{1-t}$，$(-\infty,b]$ 用 $x=b-\frac{t}{1-t}$，$(-\infty,\infty)$ 用 $x=\frac{t}{1-t^2}$。Jacobian 在采样时乘上。
 
 单端点奇异用 $x=a+(b-a)t^4$，把 $\frac{1}{\sqrt{t}}$、$\ln t$ 变成较光滑的被积函数。
-双端点奇异用余弦变换$x=a+(b-a)\frac{(1-\cos(\pi*t))}{2}$。
+双端点奇异用余弦变换$x=a+(b-a)\frac{(1-\cos(\pi t))}{2}$。
 
 ## 求导
 
-`lib/diff.gs` 用后序显式栈，`df_done`/`df_val` 按节点 ID 缓存导数，避免共享子树重复计算。
+求导使用自动微分法。
 
 ## series
 
-`series` 的高层算法在 `lang/series.sl`，通过 `vm_series` 运行：
+级数默认不展开。级数在有限点会尝试泰勒级数，例如 $\sin x$ 。无穷远点进行倒数换元 $t \to \frac{1}{x}$，失败则使用指数换元 $t \to \exp(-x)$。
 
-- `taylor`：有限点 Taylor 循环，调用 native `series_diff`/`series_at`；
-- `series_at_inf`：无穷远展开，分别处理 $e^{-x}$ 型重写与 $x \to \frac{1}{t}$ 代换；
-- 结构重写 `series_exp_rewrite`/`series_has_exp`/`series_eval_value` 仍在 `lib/series.gs`，因为它们需要 AST 节点映射表。
+可去奇点、复合函数使用 Laurent 展开，例如 $\frac{1}{\sin^2 x} - \frac{1}{x^2}$ 的 Laurent 展开是 $\frac{2}{189}x^4 + \frac{1}{15}x^2 + \frac13$。
