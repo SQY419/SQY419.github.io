@@ -109,33 +109,89 @@ $$
 
 ### Risch
 
-积分表、部分分式和 ansatz 处理不了的情形，由 Risch-Norman 处理。引擎包含三层，Hermite-Ostrogradsky 约化、Rothstein-Trager 和并行 Risch-Norman。
+积分表和换元法也不是万能的，总有它不能处理的东西，ansatz 也是有限的。上面都不能算出的东西，就由 Risch 式积分引擎处理。
+
+Risch 引擎分三层。先用 Hermite-Ostrogradsky 把有理部分剥离出来，再用 Rothstein-Trager 求对数部分，最后用并行 Risch-Norman 处理超越部分。
 
 #### Hermite-Ostrogradsky 约化
 
-有理函数 $\int P/Q$ 先做平方自由分解，拆成有理部分和对数部分。Yun 平方自由分解把分母写成 $\prod f_i^i$，对重因子降幂，再以 Bezout 恒等式定系数。
+有理函数 $\int P/Q$ 里，重极点贡献的那部分原函数仍然是有理函数，只有单极点才会产生对数。约化的目的就是把这两部分分开。
 
-例如 $\int \frac{1}{(x-1)^2}$ 的有理部分是 $-\frac{1}{x-1}$，剩余部分归入对数部分。
+$$
+\int \frac{P}{Q}\,\mathrm{d}x = \frac{V}{U} + \int \frac{W}{T}\,\mathrm{d}x
+$$
+
+其中 $T$ 平方自由，$\deg V < \deg U$，$\deg W < \deg T$。
+
+先对 $Q$ 做 Yun 平方自由分解，写成 $Q = \prod f_i^i$，各 $f_i$ 两两互素且平方自由。令 $U = \prod f_i^{i-1}$，$T = \prod f_i$，于是 $Q = UT$，且 $U = \gcd(Q, Q')$ 只含重因子降一次。Yun 的做法是反复取 $\gcd(Q, Q')$ 逐步剥离各层重因子，比逐次求导再分解省很多。
+
+把 $(V/U)' + W/T$ 通分到分母 $UT$，与 $P/Q$ 比较分子，得到
+
+$$
+P = V' T - V\frac{U'}{U}T + W U
+$$
+
+这里 $(U'/U)T$ 是多项式，因为 $U'/U = \sum (i-1)f_i'/f_i$，乘上 $T = \prod f_i$ 后分母消掉。$V$、$W$ 是未知多项式，比较各次幂系数得到一个线性方程组，未知数总数 $\deg U + \deg T = \deg Q$，用有理数消元解出。
+
+例如 $\int \frac{1}{(x-1)^2}\mathrm{d}x$。$Q=(x-1)^2$，分解得 $f_1 = x-1$，于是 $U = x-1$，$T = x-1$。设 $V=c$（$\deg V<1$）、$W=d$（$\deg W<1$），代入得 $-c + d(x-1) = 1$，比较系数得 $c=-1$，$d=0$。有理部分是 $-\frac{1}{x-1}$，对数部分 $\int 0$，即得结果。
 
 #### Rothstein-Trager 算法
 
-对数部分的原函数形式是 $\sum c_i \ln g_i$。Rothstein-Trager 计算 $\gcd(A - t B', B)$ 关于 $x$ 的结式，得到 $t$ 的多项式，每个根 $c_i$ 对应一个对数项。
+剩下 $\int W/T$，$T$ 平方自由。此时原函数若初等，必为对数项之和 $\sum c_i \ln g_i$。Rothstein-Trager 思路是从被积式直接读出这些 $c_i$ 和 $g_i$。
 
-二次扩域 $\mathbb{Q}[t]/(t^2+pt+q)$ 上的 GCD 用欧几里得算法单独实现。求根后用 Lazard-Rioboo-Trager 把复根转成实的 $\arctan$ 与 $\ln$：$D = 4q-p^2>0$ 用 $\arctan$，$D<0$ 用对数比值。三次情形用 Cardano 公式兜底。
+假设 $\int W/T = \sum c_i \ln g_i$，两边求导得 $W/T = \sum c_i g_i'/g_i$。乘上 $T$ 并用 $T = \prod g_i$（各 $g_i$ 两两互素）展开
 
-例如 $\int \frac{1}{x^2+1}$ 的 $t$ 多项式是 $t^2+1$，根 $\pm i$，转成 $\arctan x$。
+$$
+W - t T' = \sum (c_i - t)\, g_i' \frac{T}{g_i}
+$$
+
+当 $t = c_i$ 时，右边每一项都含因子 $g_i$，所以 $W - c_i T'$ 与 $T$ 有公因子 $g_i$。也就是说，$c_i$ 是结式
+
+$$
+R(t) = \mathrm{res}_x\!\left(T,\; W - t T'\right)
+$$
+
+的根，而 $g_i = \gcd(T, W - c_i T')$。所以算法是算 $R(t)$，求它的根，对每个根 $c_i$ 做一次 $\gcd$，获得对数项。
+
+例如 $\int \frac{1}{x^2-1}\mathrm{d}x$。$T = x^2-1$，$W=1$，$T'=2x$。$W - tT' = 1 - 2tx$。$T$ 的根是 $\pm 1$，代入得 $1 \mp 2t$，乘积为 $1 - 4t^2$。$R(t) = 1-4t^2$，根 $t = \pm\frac12$。对 $t=\frac12$：$\gcd(x^2-1, 1-x) = x-1$；对 $t=-\frac12$：$\gcd(x^2-1, 1+x) = x+1$。结果是 $\frac12\ln(x-1) - \frac12\ln(x+1)$。
+
+$R(t)$ 的根不一定在 $\mathbb{Q}$ 里。若 $R$ 有二次因子 $t^2+pt+q$，则在二次扩域 $\mathbb{Q}[t]/(t^2+pt+q)$ 上做欧几里得 GCD，把 $T$ 和 $W - tT'$ 的系数看成 $a + bt$ 的形式，按欧几里得算法约化，余式的 $t$ 部分用 $t^2 = -pt-q$ 归约。这样得到的 $g_i$ 系数仍在扩域里，是一对 $(a,b)$。
+
+真正的问题是复根。Lazard-Rioboo-Trager 把共轭根对应的两项合并成实表达式。对二次因子，判别式 $D = 4q - p^2$。当 $D<0$ 时，根是共轭复数，两项 $\bar c\ln\bar g + c\ln g$ 合起来写成 $\arctan$ 加一个 $\ln$ 模长项；$D>0$ 时，两根都是实数，直接用 $\ln$。
+
+> 三次因子用 Cardano 公式求根后同样处理，但化简器目前还不能处理它，前文遇到过。
+
+这一步做完，$\arctan$ 和 $\ln$ 的系数就都是实数了。
 
 #### 并行 Risch-Norman
 
-超越部分处理 $\exp$、$\ln$、$\tan$ 塔，最多 3 层。每层记录类型与核，微分关系由链式法则给出。
+超越部分处理 $\exp$、$\ln$、$\tan$ 组成的微分塔，最多 3 层。塔的元素记为 $t_1,\dots,t_L$，每个 $t_k$ 满足一条微分关系
 
-原函数设为有界多元 ansatz，未知数不超过 36 个。代入微分方程后比较各单项式系数，得到有理数线性方程组，用 RREF 精确求解。不相容则原函数不是初等函数。
+$$
+t = e^{u}:\; t' = u' t,\qquad
+t = \ln u:\; t' = \frac{u'}{u},\qquad
+t = \tan u:\; t' = u'(1+t^2)
+$$
 
-例如 $\int x e^{x^2}\mathrm{d}x$ 设 $t_1 = e^{x^2}$，$t_1' = 2x t_1$，ansatz $c \cdot t_1$，求导得 $2cx t_1$，比较得 $c = \frac12$，故原函数 $\frac12 e^{x^2}$。
+其中 $u$ 是更低层的元素或 $x$。每层记录类型与核，微分关系由链式法则递推给出。这样就把被积函数放进一个有限生成的微分域里。
+
+原函数设为有界多元 ansatz
+
+$$
+F = \sum_i c_i\, m_i
+$$
+
+$m_i$ 是塔变量与 $x$ 的单项式，$c_i$ 是待定有理数。ansatz 的单项式集合由被积式的结构决定，被积函数里出现的塔变量幂次、分母的因子、$x$ 的多项式次数，各自给出单项式的范围。未知数个数限制在 36 以内。
+
+然后代入 $F' = f$。$F'$ 用链式法则配合上述微分关系展开成单项式，与 $f$ 的展开式逐项比较系数，得到关于 $c_i$ 的线性方程组，用有理数 RREF 精确求解。方程组不相容，就说明原函数不在这个 ansatz 里，若 ansatz 已覆盖应有的形式，则判定无初等原函数；相容则读出 $c_i$，得到 $F$。
+
+例如 $\int x e^{x^2}\mathrm{d}x$，取 $t_1 = e^{x^2}$，$t_1' = 2x t_1$，被积式 $f = x t_1$。ansatz 设 $F = c\, t_1$，求导得 $F' = 2cx\, t_1$，比较得 $2c = 1$，$c = \frac12$，原函数 $\frac12 e^{x^2}$。
+
+再如 $\int e^x(x+1)\mathrm{d}x$。$t_1 = e^x$，$t_1' = t_1$，$f = (x+1)t_1$。ansatz 取 $F = (c_1 x + c_0)t_1$，求导得 $(c_1 x + c_0 + c_1)t_1$，比较 $x$ 的系数与常数项得 $c_1 = 1$，$c_0 = 0$，原函数 $x e^x$。
 
 ## 定积分
 
-如果原函数可积并且 symSC 能够求出原函数，那么直接使用牛顿-莱布尼茨公式，有间断点检查， $\int^1_{-1}\frac{1}{t}\mathrm{d}t$ 不会算错成 $0$。
+如果原函数可积并且 symSC 能够求出原函数，那么直接使用牛顿-莱布尼茨公式，有间断点检查， $\int^1_{-1}\frac{1}{t}\mathrm{d}t$ 不会算错得 $0$。
 
 ### 数值近似
 
