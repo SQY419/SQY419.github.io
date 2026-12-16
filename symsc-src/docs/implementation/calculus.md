@@ -114,10 +114,10 @@ $$
 
 > 实际上，被积函数往往是没有这样拆过的。前面的情形都假设分母已经拆好。真正遇到 $\frac{P}{Q}$ 时，需要先分解 $Q$，定出所有部分分式系数，这由 `integ_rational_partial` 完成。
 
-首先，积分器沿乘积树把 $\frac{1}{x(x+1)}$、$\frac{1}{x^2}$、负整数幂拆成分子、分母，然后做一元多项式长除法，商逐项积分，余式进入部分分式。分母分解把因子归一化成首一多项式，合并重根，总次数必须等于分母次数。设
+首先，积分器沿乘积树把 $\frac{1}{x(x+1)}$、$\frac{1}{x^2}$、负整数幂拆成分子、分母，然后做一元多项式长除法。商逐项积分，余式进入部分分式。分母分解把因子归一化成首一多项式，合并重根。设
 
 $$
-Q=\prod_i f_i^{m_i},\qquad \frac{P}{Q}=S+\sum_i\sum_{k=1}^{m_i}\frac{g_{i,k}}{f_i^k}
+Q=\prod_i f_i^{m_i},\, \frac{P}{Q}=S+\sum_i\sum_{k=1}^{m_i}\frac{g_{i,k}}{f_i^k}
 $$
 
 其中 $S$ 是长除法的商，$f_i$ 是首一的一次或二次不可约因子，$\deg g_{i,k}<\deg f_i$。每个 $g_{i,k}$ 的系数都是未知量。两边乘 $Q$ 得
@@ -126,14 +126,16 @@ $$
 P=SQ+\sum_i\sum_k g_{i,k}\frac{Q}{f_i^k}
 $$
 
-比较各次幂系数得到线性方程组。未知量总数是 $\sum_i m_i\deg f_i=\deg Q$，方程个数也是 $\deg Q$，是方阵；带行交换的 Gauss-Jordan 消元保证主元非零，解出后逐项积分。
+比较各次幂系数得到线性方程组。未知量总数是 $\sum_i m_i\deg f_i=\deg Q$，方程个数也是 $\deg Q$，是方阵。使用带行交换的 Gauss-Jordan 消元解出后逐项积分。
 
 例如 $\frac{1}{x(x+1)}$，设 $\frac{A}{x}+\frac{B}{x+1}$，乘 $Q$ 得 $1=A(x+1)+Bx$，比较系数得 $A=1$、$B=-1$，积分得 $\ln|x|-\ln|x+1|$。
 
 解出系数后，每类因子按固定方式积分。对于 $\frac{A}{(x-r)^k}$，$k=1$ 得 $A\ln|x-r|$，$k>1$ 得 $\frac{A}{(1-k)(x-r)^{k-1}}$。
 
-对于 $\frac{Bx+C}{(x^2+bx+c)^k}$，记 $f=x^2+bx+c$、$D=4c-b^2$。先把分子拆成 $\frac{B}{2}f'+\left(C-\frac{Bb}{2}\right)$，第一项 $\frac{B}{2}\int\frac{f'}{f^k}\,\mathrm{d}x$ 直接积出。
+对于 $\frac{Bx+C}{(x^2+bx+c)^k}$，记 $f=x^2+bx+c$，$D=4c-b^2$。先把分子拆成 $\frac{B}{2}f'+\left(C-\frac{Bb}{2}\right)$，第一项 $\frac{B}{2}\int\frac{f'}{f^k}\,\mathrm{d}x$ 直接积出。
+
 - $k=1$ 时是 $\frac{B}{2}\ln|f|$。
+
 - $k>1$ 时是 $\frac{B}{2}\cdot\frac{f^{1-k}}{1-k}$。
 
 剩下常数倍 $\int\frac{\mathrm{d}x}{f^k}$，记作 $I_k$，用递推
@@ -284,3 +286,4 @@ var ig_wk0 = 0.2094821410847278;
 
 单端点奇异用 $x=a+(b-a)t^4$，把 $\frac{1}{\sqrt{t}}$、$\ln t$ 变成较光滑的被积函数。
 双端点奇异用余弦变换$x=a+(b-a)\frac{1-\cos(\pi t)}{2}$。
+
