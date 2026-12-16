@@ -30,7 +30,7 @@ $$
 
 ## 符号积分
 
-这里只实现了简易符号积分，没有实现 Risch。待积分的式子首先会经过化简、展开。然后做线性拆分
+待积分的式子首先会经过化简、展开。然后做线性拆分
 
 $$
 \int f+g=\int f+\int g
@@ -106,6 +106,32 @@ $$
  = e^{ax}\frac{B}{x+c}
  \end{aligned}
 $$
+
+### Risch
+
+积分表、部分分式和 ansatz 处理不了的情形，由 Risch-Norman 处理。引擎包含三层，Hermite-Ostrogradsky 约化、Rothstein-Trager 和并行 Risch-Norman。
+
+#### Hermite-Ostrogradsky 约化
+
+有理函数 $\int P/Q$ 先做平方自由分解，拆成有理部分和对数部分。Yun 平方自由分解把分母写成 $\prod f_i^i$，对重因子降幂，再以 Bezout 恒等式定系数。
+
+例如 $\int \frac{1}{(x-1)^2}$ 的有理部分是 $-\frac{1}{x-1}$，剩余部分归入对数部分。
+
+#### Rothstein-Trager 算法
+
+对数部分的原函数形式是 $\sum c_i \ln g_i$。Rothstein-Trager 计算 $\gcd(A - t B', B)$ 关于 $x$ 的结式，得到 $t$ 的多项式，每个根 $c_i$ 对应一个对数项。
+
+二次扩域 $\mathbb{Q}[t]/(t^2+pt+q)$ 上的 GCD 用欧几里得算法单独实现。求根后用 Lazard-Rioboo-Trager 把复根转成实的 $\arctan$ 与 $\ln$：$D = 4q-p^2>0$ 用 $\arctan$，$D<0$ 用对数比值。三次情形用 Cardano 公式兜底。
+
+例如 $\int \frac{1}{x^2+1}$ 的 $t$ 多项式是 $t^2+1$，根 $\pm i$，转成 $\arctan x$。
+
+#### 并行 Risch-Norman
+
+超越部分处理 $\exp$、$\ln$、$\tan$ 塔，最多 3 层。每层记录类型与核，微分关系由链式法则给出。
+
+原函数设为有界多元 ansatz，未知数不超过 36 个。代入微分方程后比较各单项式系数，得到有理数线性方程组，用 RREF 精确求解。不相容则原函数不是初等函数。
+
+例如 $\int x e^{x^2}\mathrm{d}x$ 设 $t_1 = e^{x^2}$，$t_1' = 2x t_1$，ansatz $c \cdot t_1$，求导得 $2cx t_1$，比较得 $c = \frac12$，故原函数 $\frac12 e^{x^2}$。
 
 ## 定积分
 
