@@ -245,9 +245,9 @@ $R(t)$ 的根不一定在 $\mathbb{Q}$ 里。若 $R$ 有二次因子 $t^2+pt+q$�
 
 $$
 \begin{aligned}
-t &= e^{u}:\; t' &= u' t,\\
-t &= \ln u:\; t' &= \frac{u'}{u},\\
-t &= \tan u:\; t' &= u'(1+t^2)\\
+t = e^u   &: t' = u't, \\
+t = \ln u &: t' = \frac{u'}{u}, \\
+t = \tan u &: t' = u'(1 + t^2)
 \end{aligned}
 $$
 
