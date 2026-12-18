@@ -130,6 +130,8 @@ nav:
       - 基础数学: implementation/basic-math.md
       - 系统: implementation/system.md
       - 性能实测: performance.md
+  - 实验性功能:
+      - assume: reference/functions/assume.md
   - 其它:
       - 已知限制: limits.md
       - 构建: build.md
