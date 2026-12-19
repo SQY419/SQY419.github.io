@@ -1,8 +1,12 @@
-# 容器
+# 矩阵、列表
 
-对应函数：`length`、`makelist`、`dot`、`cross`、`transpose`、`det`、`unitV`、`abs`。
+基础函数包括 `length`、`makelist`、`dot`、`cross`、`transpose`、`det`、`unitV`、`abs`。
 
-容器类函数操作列表（`K.List`），列表在 Scratch 以内部链表实现，索引从 1 开始。
+线性代数包括 `rref` 等。
+
+容器类函数操作列表（`K.List`）。
+
+> 列表在 Scratch 以内部链表实现，索引从 1 开始。
 
 ## 基本操作
 
