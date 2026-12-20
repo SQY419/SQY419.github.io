@@ -1,4 +1,4 @@
-# sin / cos / tan
+# sin / cos / tan / csc / sec / cot
 
 ```text
 sin(x)   cos(x)   tan(x)
@@ -36,4 +36,4 @@ sin([0,pi/2])
 
 ## 相关
 
-[`exp / ln / log`](exp-log.md) · [`simplify`](simplify.md) · [`limit`](limit.md)
+[`exp / ln / log`](exp-log.md) · [`双曲函数`](hyperbolic.md) · [`simplify`](simplify.md) · [`limit`](limit.md)

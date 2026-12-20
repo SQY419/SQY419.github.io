@@ -66,6 +66,7 @@ nav:
           - collect: reference/functions/collect.md
           - factor: reference/functions/factor.md
           - apart: reference/functions/apart.md
+          - groebner: reference/functions/groebner.md
           - subst: reference/functions/subst.md
           - eval: reference/functions/eval.md
           - approx: reference/functions/approx.md
@@ -78,6 +79,7 @@ nav:
           - integrate: reference/functions/integrate.md
           - limit: reference/functions/limit.md
           - series: reference/functions/series.md
+          - laplace / ilaplace: reference/functions/laplace.md
       - 求和与连乘:
           - sum: reference/functions/sum.md
           - prod: reference/functions/prod.md
@@ -95,24 +97,33 @@ nav:
           - cross: reference/functions/cross.md
           - transpose: reference/functions/transpose.md
           - det: reference/functions/det.md
+          - 矩阵线性代数: reference/functions/linalg.md
           - unitV: reference/functions/unitv.md
           - abs: reference/functions/abs.md
           - cat: reference/functions/cat.md
       - 基础数学:
           - i: reference/functions/i.md
-          - re / im / conj: reference/functions/basicComplex.md
+          - complex / re / im / conj / arg: reference/functions/basicComplex.md
           - abs: reference/functions/abs.md
           - sqrt: reference/functions/sqrt.md
           - sgn: reference/functions/sgn.md
-          - sin / cos / tan: reference/functions/trig.md
+          - sin / cos / tan / csc / sec / cot: reference/functions/trig.md
+          - sinh / cosh / tanh / asinh / acosh / atanh: reference/functions/hyperbolic.md
           - exp / ln / log: reference/functions/exp-log.md
           - mod: reference/functions/mod.md
+          - floor / ceil: reference/functions/floor-ceil.md
+      - 特殊函数:
+          - gamma: reference/functions/gamma.md
+          - factorial: reference/functions/factorial.md
+          - Psi: reference/functions/psi.md
+          - zeta: reference/functions/zeta.md
+          - euler_gamma: reference/functions/euler-gamma.md
       - 改写:
           - texpand: reference/functions/texpand.md
           - tcollect: reference/functions/tcollect.md
           - tlinear: reference/functions/tlinear.md
           - halftan: reference/functions/halftan.md
-          - trigsin / trigcos: reference/functions/trigtrans.md
+          - trigsin / trigcos / trigtan / sin2cos / cos2sin: reference/functions/trigtrans.md
           - pow2exp: reference/functions/pow2exp.md
       - 系统:
           - help: reference/functions/help.md
@@ -131,7 +142,7 @@ nav:
       - 系统: implementation/system.md
       - 性能实测: performance.md
   - 实验性功能:
-      - assume: reference/functions/assume.md
+      - assume / assumptions / forget: reference/functions/assume.md
   - 其它:
       - 已知限制: limits.md
       - 构建: build.md

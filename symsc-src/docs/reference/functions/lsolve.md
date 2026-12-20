@@ -29,4 +29,4 @@ lsolve([[1, 1, 3], [1, -1, 1]])
 
 ## 相关
 
-[`solve`](solve.md) · [`det`](det.md)
+[`solve`](solve.md) · [`det`](det.md) · [`矩阵线性代数`](linalg.md)
