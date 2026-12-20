@@ -1,8 +1,7 @@
-# Gamma / gamma
+# Gamma
 
 ```text
 Gamma(expr)
-gamma(expr)
 ```
 
 伽马函数在除负整数和 $0$ 外的复平面上有定义：
@@ -32,12 +31,9 @@ approx(gamma(i))
 
 ## 行为细节
 
-- 正整数处退化为阶乘：$\Gamma(n)=(n-1)!$。
-- 半整数处返回精确根式与 $\pi$ 的组合；`Gamma(1/2) = sqrt(pi)`。
-- 非正整数是极点，返回 `undef`。
-- 普通输入保持符号形式，`approx` 用 Lanczos/Stirling 近似，并支持复数参数。
-- 求导使用 `Psi`：$\frac{d}{dx}\Gamma(x)=\Gamma(x)\Psi(x,0)$。
+- 正整数处退化为阶乘 $\Gamma(n)=(n-1)!$，半整数处返回精确的组合，否则保留符号形式；非正整数返回 `undef`。
+- `approx` 用 Lanczos/Stirling 近似，支持复数参数。
 
 ## 相关
 
-[`factorial`](factorial.md) · [`Psi`](psi.md) · [`zeta`](zeta.md) · [`approx`](approx.md)
+[`factorial`](factorial.md) · [`Psi`](psi.md) · [`zeta`](zeta.md)
