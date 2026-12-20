@@ -103,12 +103,12 @@ nav:
           - 线性代数: reference/functions/linalg.md
       - 基础数学:
           - i: reference/functions/i.md
-          - complex / re / im / conj / arg: reference/functions/basicComplex.md
+          - 复数: reference/functions/basicComplex.md
           - abs: reference/functions/abs.md
           - sqrt: reference/functions/sqrt.md
           - sgn: reference/functions/sgn.md
-          - sin / cos / tan / csc / sec / cot: reference/functions/trig.md
-          - sinh / cosh / tanh / asinh / acosh / atanh: reference/functions/hyperbolic.md
+          - 三角函数: reference/functions/trig.md
+          - 双曲函数: reference/functions/hyperbolic.md
           - exp / ln / log: reference/functions/exp-log.md
           - mod: reference/functions/mod.md
           - floor / ceil: reference/functions/floor-ceil.md
