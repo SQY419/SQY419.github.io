@@ -97,10 +97,10 @@ nav:
           - cross: reference/functions/cross.md
           - transpose: reference/functions/transpose.md
           - det: reference/functions/det.md
-          - 矩阵线性代数: reference/functions/linalg.md
           - unitV: reference/functions/unitv.md
           - abs: reference/functions/abs.md
           - cat: reference/functions/cat.md
+          - 线性代数: reference/functions/linalg.md
       - 基础数学:
           - i: reference/functions/i.md
           - complex / re / im / conj / arg: reference/functions/basicComplex.md
