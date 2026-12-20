@@ -123,7 +123,7 @@ nav:
           - tcollect: reference/functions/tcollect.md
           - tlinear: reference/functions/tlinear.md
           - halftan: reference/functions/halftan.md
-          - trigsin / trigcos / trigtan / sin2cos / cos2sin: reference/functions/trigtrans.md
+          - trigfun / sin2cos / cos2sin: reference/functions/trigtrans.md
           - pow2exp: reference/functions/pow2exp.md
       - 系统:
           - help: reference/functions/help.md
