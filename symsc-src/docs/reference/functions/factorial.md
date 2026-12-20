@@ -38,7 +38,7 @@ diff(x!, x)
 ## 行为细节
 
 - 超出限制时报错。
-- 求导时阶乘按解析延拓处理 $\frac{d}{dx}x! = \Gamma(x+1)\Psi(x+1,0)$。
+- 求导时阶乘按解析延拓处理 $\frac{\mathrm{d}}{\mathrm{d} x}x! = \Gamma(x+1)\Psi(x+1,0)$。
 
 ## 相关
 
