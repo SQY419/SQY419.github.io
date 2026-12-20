@@ -22,14 +22,17 @@ assume(x, Integer)
 ```
 assumptions()
 > {integer(x)}
+```
 
+假定以后会应用到计算中
+```
 assume(x < 0)
 
 abs(x)
 > -x
 ```
 
-区间与性质也可以一起使用：
+区间与性质也可以一起使用。
 
 ```text
 assume(0 < a < 1)
