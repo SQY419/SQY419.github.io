@@ -1,4 +1,4 @@
-# complex / re / im / conj / arg
+# 基础复数
 
 ```text
 complex(a, b)
@@ -8,7 +8,7 @@ conj(z)
 arg(z)
 ```
 
-构造复数并读取复数的实部、虚部、共轭与辐角。
+构造复数、实部、虚部、共轭与辐角。
 
 设 $z=a+b\mathrm{i}$，则
 $\mathrm{re}\,z=a$、
@@ -43,12 +43,8 @@ abs(3+4*i)
 
 ## 行为细节
 
-- 虚数单位 `i` 是原子，复数内部规范形为 $a+b\mathrm{i}$。
-- `complex(a, b)` 等价于 `a + b*i`。
-- `re`、`im`、`conj`、`arg` 都只接受一个参数。
-- `abs(z)` 给出复数模长，见 [`abs`](abs.md)。
-- 复数的开方、指数与对数会按主值分支计算；特殊值如 `sqrt(-1)`、`ln(-1)` 直接返回复数。
+- 复数的开方、指数与对数会按主值分支计算。
 
 ## 相关
 
-[`i`](i.md) · [`abs`](abs.md) · [`sgn`](sgn.md) · [`approx`](approx.md)
+[`i`](i.md)
