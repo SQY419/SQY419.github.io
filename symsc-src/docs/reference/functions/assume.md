@@ -5,7 +5,7 @@ assume(cond1, cond2, ...)
 assumptions()
 ```
 
-为变量设置、查看和清除假设。
+为变量设置、查看假设。
 
 ## 示例
 
