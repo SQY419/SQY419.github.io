@@ -24,15 +24,14 @@ Gamma(-1)
 
 diff(gamma(x), x)
 > gamma(x)*Psi(x, 0)
+```
 
+`approx` 用 Lanczos/Stirling 近似，支持复数参数。
+
+```
 approx(gamma(i))
 > -0.15494982831 - 0.4980156681387*i
 ```
-
-## 行为细节
-
-- 正整数处退化为阶乘 $\Gamma(n)=(n-1)!$，半整数处返回精确的组合，否则保留符号形式；非正整数返回 `undef`。
-- `approx` 用 Lanczos/Stirling 近似，支持复数参数。
 
 ## 相关
 
