@@ -17,6 +17,14 @@ solve(x^3 - 1 = 0, x)
 
 方程组可以省略变量列表，此时按字母序自动推断未知数。
 
+Gröbner 基极大地增强了求解能力，下面的例子使用它。
+
+```
+solve({x+2*y+2*z-1,x^2+2*y^2+2*z^2-x,2*x*y+2*y*z-y}, {x,y,z})
+
+solve({x+y+z=1,x*x+y*y+z*z=2,x^3+y^3+z^3=3},{x,y,z})
+```
+
 ## 不等式
 
 支持一元实不等式和不等式组：
@@ -50,4 +58,4 @@ solve(x^2-1>0, x)
 
 ## 相关
 
-[`factor`](factor.md) · [`lsolve`](lsolve.md) · [`groebner`](groebner.md)
+[`factor`](factor.md) · [`lsolve`](lsolve.md) · [Gröbner](groebner.md)
