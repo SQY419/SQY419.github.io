@@ -28,9 +28,7 @@ approx(zeta(2))
 ## 行为细节
 
 - 正偶数 $s = 2k$（$2k \le 40$）用 Bernoulli 数精确化为 $\pi^{2k}$ 的有理倍数。
-- 其他参数保持符号 `zeta(...)`，不会自动变成数值。
-- `approx(zeta(s))` 目前只支持实数 $s > 1$，使用 Euler–Maclaurin 展开；$s \le 1$ 报 `zeta 目前只支持实数 s > 1`。
-- 复数参数暂不支持。
+- `approx(zeta(s))` 目前只支持实数 $s > 1$，使用 Euler–Maclaurin 展开；$s \le 1$ 报 `zeta 目前只支持实数 s > 1`，复数参数暂不支持。
 
 ## 相关
 
