@@ -73,6 +73,7 @@ nav:
           - solve: reference/functions/solve.md
           - lsolve: reference/functions/lsolve.md
           - csolve: reference/functions/csolve.md
+          - rootOf: reference/functions/rootof.md
       - 微积分:
           - diff: reference/functions/diff.md
           - integrate: reference/functions/integrate.md
