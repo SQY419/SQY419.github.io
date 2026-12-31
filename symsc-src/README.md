@@ -33,22 +33,6 @@ https://sqy.axolotlpower.com/symsc/
 不会因为 `--strict` 的「页面不在导航中」警告而构建失败；想放置到指定位置，
 还是建议在 `mkdocs.yml` 的 `nav:` 里加一行。
 
-## 在线版（单文件计算器）
-
-`docs/symSC.html` 是 TurboWarp packager 打出来的单文件计算器，构建时原样复制到
-`symsc/symSC.html`，线上地址：
-
-```text
-https://sqy.axolotlpower.com/symsc/symSC.html
-```
-
-首页和「快速开始」页的按钮、侧栏的「在线版 ↗」都指向它。**换版本不用改任何链接**：
-
-1. 用新的 `symSC.html` 覆盖 `symsc-src/docs/symSC.html`，文件名保持不变；
-2. 提交到 `main`，workflow 自动构建，`symsc/symSC.html` 就换新了。
-
-> 不要把手写的 HTML 直接放进 `symsc/`：那是构建产物，`mkdocs build` 每次都会先清空整个目录。
-
 ## 本地预览 / 构建
 
 ```bash
